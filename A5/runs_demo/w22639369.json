@@ -1,0 +1,420 @@
+{
+ "id": "w22639369",
+ "trigger": "priya",
+ "blocks": [
+  {
+   "block": "read",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "explain",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "found",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "on_hold",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "releaser",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "refer",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "approval",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 1
+  },
+  {
+   "block": "reply",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  }
+ ],
+ "text": "Get Voltway Cells' invoice 4471 cleared",
+ "status": "done",
+ "at": 8,
+ "facts": {
+  "text": "Get Voltway Cells' invoice 4471 cleared",
+  "wants_clear": true,
+  "invoice_no": "4471",
+  "supplier": "Voltway Cells",
+  "hold_hint": null,
+  "explained": {
+   "invoice_no": "4471",
+   "next_step": null
+  },
+  "matches": null,
+  "ap_no": "AP/2026/03390",
+  "status": "clear to pay",
+  "holds": [
+   {
+    "code": "H-QTY",
+    "what_is_wrong": "18,000 billed, 17,700 accepted",
+    "on_hold_since": "2026-10-05",
+    "may_release": [
+     {
+      "name": "Ganesh Pawar",
+      "role": "stores"
+     },
+     {
+      "name": "Vikram Nair",
+      "role": "financial controller"
+     }
+    ]
+   },
+   {
+    "code": "H-PRC",
+    "what_is_wrong": "billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)",
+    "on_hold_since": "2026-10-05",
+    "may_release": [
+     {
+      "name": "Daniel Okafor",
+      "role": "purchase manager"
+     },
+     {
+      "name": "Vikram Nair",
+      "role": "financial controller"
+     }
+    ]
+   }
+  ],
+  "payment": {
+   "last_run": "2026-11-13",
+   "cutoff": "2026-11-12",
+   "this_friday": "2026-10-30",
+   "payable_this_friday": false,
+   "why_not": "it would be paid 17 days early; that needs Vikram Nair's approval and a reason"
+  },
+  "supplier_name": "Voltway Cells Pvt. Ltd.",
+  "amount": 28308672.0,
+  "refer_to": {
+   "H-QTY": "GPAWAR",
+   "H-PRC": "DOKAFOR"
+  },
+  "referrals": [
+   {
+    "hold": "H-QTY",
+    "to": "GPAWAR",
+    "name": "Ganesh Pawar",
+    "role": "stores",
+    "already_done": true
+   },
+   {
+    "hold": "H-PRC",
+    "to": "DOKAFOR",
+    "name": "Daniel Okafor",
+    "role": "purchase manager",
+    "already_done": true
+   }
+  ],
+  "referred_at": "2026-10-26T09:07:42+00:00",
+  "released": [
+   "H-PRC",
+   "H-QTY"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "block": "read",
+   "title": "Read the request",
+   "kind": "model",
+   "status": "done",
+   "calls": [],
+   "note": "{\"wants_clear\": true, \"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\", \"hold_hint\": null}",
+   "at": "2026-10-26T09:04:47+00:00",
+   "model": {
+    "text": "```json\n{\"wants_clear\": true, \"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\", \"hold_hint\": null}\n```",
+    "tokens_in": 179,
+    "tokens_out": 39,
+    "seconds": 2.024
+   }
+  },
+  {
+   "n": 2,
+   "block": "explain",
+   "title": "Find the invoice and its holds",
+   "kind": "tool",
+   "status": "done",
+   "calls": [
+    {
+     "name": "explain_hold",
+     "args": {
+      "invoice_no": "4471",
+      "supplier": "Voltway Cells"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "supplier": "Voltway Cells Pvt. Ltd.",
+      "ap_no": "AP/2026/03390",
+      "status": "on hold",
+      "invoice_no": "4471",
+      "amount": 28308672.0,
+      "due_date": "2026-11-16",
+      "payment": {
+       "last_run": "2026-11-13",
+       "cutoff": "2026-11-12",
+       "this_friday": "2026-10-30",
+       "payable_this_friday": false,
+       "why_not": "on hold; nothing is paid while an invoice is on hold"
+      },
+      "holds": [
+       {
+        "code": "H-QTY",
+        "what_is_wrong": "18,000 billed, 17,700 accepted",
+        "on_hold_since": "2026-10-05",
+        "may_release": [
+         {
+          "name": "Ganesh Pawar",
+          "role": "stores"
+         },
+         {
+          "name": "Vikram Nair",
+          "role": "financial controller"
+         }
+        ]
+       },
+       {
+        "code": "H-PRC",
+        "what_is_wrong": "billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)",
+        "on_hold_since": "2026-10-05",
+        "may_release": [
+         {
+          "name": "Daniel Okafor",
+          "role": "purchase manager"
+         },
+         {
+          "name": "Vikram Nair",
+          "role": "financial controller"
+         }
+        ]
+       }
+      ]
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "AP/2026/03390 \u00b7 on hold \u00b7 2 open hold(s)",
+   "at": "2026-10-26T09:04:54+00:00"
+  },
+  {
+   "n": 3,
+   "block": "found",
+   "title": "Exactly one invoice?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [],
+   "note": "exactly one: AP/2026/03390",
+   "at": "2026-10-26T09:05:50+00:00"
+  },
+  {
+   "n": 4,
+   "block": "on_hold",
+   "title": "Is it on hold?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [],
+   "note": "H-QTY, H-PRC",
+   "at": "2026-10-26T09:05:57+00:00"
+  },
+  {
+   "n": 5,
+   "block": "releaser",
+   "title": "Someone allowed for each hold?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-QTY",
+      "refer_to": "GPAWAR"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-QTY",
+      "referred_to": {
+       "user_id": "GPAWAR",
+       "name": "Ganesh Pawar",
+       "role": "stores"
+      },
+      "sent": false,
+      "already_done": true,
+      "next_step": "Already waiting for Ganesh Pawar. Nothing new was sent; check later with explain_hold."
+     },
+     "attempt": 1
+    },
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-PRC",
+      "refer_to": "DOKAFOR"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-PRC",
+      "referred_to": {
+       "user_id": "DOKAFOR",
+       "name": "Daniel Okafor",
+       "role": "purchase manager"
+      },
+      "sent": false,
+      "already_done": true,
+      "next_step": "Already waiting for Daniel Okafor. Nothing new was sent; check later with explain_hold."
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "H-QTY \u2192 GPAWAR, H-PRC \u2192 DOKAFOR",
+   "at": "2026-10-26T09:06:04+00:00"
+  },
+  {
+   "n": 6,
+   "block": "refer",
+   "title": "Send each hold to its person",
+   "kind": "tool",
+   "status": "done",
+   "calls": [
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-QTY",
+      "refer_to": "GPAWAR",
+      "confirm": true
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-QTY",
+      "referred_to": {
+       "user_id": "GPAWAR",
+       "name": "Ganesh Pawar",
+       "role": "stores"
+      },
+      "sent": false,
+      "already_done": true,
+      "next_step": "Already waiting for Ganesh Pawar. Nothing new was sent; check later with explain_hold."
+     },
+     "attempt": 1
+    },
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-PRC",
+      "refer_to": "DOKAFOR",
+      "confirm": true
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03390",
+      "hold_code": "H-PRC",
+      "referred_to": {
+       "user_id": "DOKAFOR",
+       "name": "Daniel Okafor",
+       "role": "purchase manager"
+      },
+      "sent": false,
+      "already_done": true,
+      "next_step": "Already waiting for Daniel Okafor. Nothing new was sent; check later with explain_hold."
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "H-QTY \u2192 GPAWAR (already waiting); H-PRC \u2192 DOKAFOR (already waiting)",
+   "at": "2026-10-26T09:06:53+00:00"
+  },
+  {
+   "n": 7,
+   "block": "approval",
+   "title": "Every hold released?",
+   "kind": "approval",
+   "status": "done",
+   "calls": [
+    {
+     "name": "explain_hold",
+     "args": {
+      "invoice_no": "AP/2026/03390"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "supplier": "Voltway Cells Pvt. Ltd.",
+      "ap_no": "AP/2026/03390",
+      "status": "clear to pay",
+      "invoice_no": "4471",
+      "amount": 28308672.0,
+      "due_date": "2026-11-16",
+      "payment": {
+       "last_run": "2026-11-13",
+       "cutoff": "2026-11-12",
+       "this_friday": "2026-10-30",
+       "payable_this_friday": false,
+       "why_not": "it would be paid 17 days early; that needs Vikram Nair's approval and a reason"
+      },
+      "holds": []
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "all released; invoice clear to pay",
+   "at": "2026-10-26T11:14:21+00:00"
+  },
+  {
+   "n": 8,
+   "block": "reply",
+   "title": "Tell Priya",
+   "kind": "reply",
+   "status": "done",
+   "calls": [],
+   "note": "The price and quantity holds on Voltway Cells Pvt. Ltd.'s invoice 4471 are released. It is clear to pay, in the 13th Nov run.",
+   "at": "2026-10-26T11:14:42+00:00"
+  }
+ ],
+ "waiting_for": {
+  "doc": "AP/2026/03390",
+  "holds": [
+   "H-PRC"
+  ],
+  "since": "2026-10-26T09:07:42+00:00"
+ },
+ "reply": "The price and quantity holds on Voltway Cells Pvt. Ltd.'s invoice 4471 are released. It is clear to pay, in the 13th Nov run.",
+ "model_calls": 1,
+ "tool_calls": 8,
+ "tokens_in": 179,
+ "tokens_out": 39,
+ "seconds": 2.027,
+ "saved_bytes": 7633,
+ "waited_for_model": 0
+}

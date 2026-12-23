@@ -1,0 +1,37 @@
+{
+ "before (read prompt v1)": {
+  "J5": {
+   "hold_hint": "price",
+   "holds_sent": [
+    "H-PRC"
+   ],
+   "open_holds_never_sent": [
+    "H-QTY"
+   ],
+   "right_by_new_score": false,
+   "why": "not sent: [('AP/2026/03390', 'GPAWAR', 'H-QTY')]",
+   "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick."
+  },
+  "named_hold_still_read": {
+   "Who can release the price hold on Voltway Cells' 4471?": "price",
+   "Please chase the quantity hold on AP/2026/03390": "quantity"
+  }
+ },
+ "after (read prompt v2)": {
+  "J5": {
+   "hold_hint": null,
+   "holds_sent": [
+    "H-QTY",
+    "H-PRC"
+   ],
+   "open_holds_never_sent": [],
+   "right_by_new_score": true,
+   "why": "tables as expected: 2 referral(s)",
+   "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold with Ganesh Pawar; the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick."
+  },
+  "named_hold_still_read": {
+   "Who can release the price hold on Voltway Cells' 4471?": "price",
+   "Please chase the quantity hold on AP/2026/03390": "quantity"
+  }
+ }
+}

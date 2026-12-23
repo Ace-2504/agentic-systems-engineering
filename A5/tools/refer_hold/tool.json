@@ -1,0 +1,113 @@
+{
+    "name": "refer_hold",
+    "title": "Refer hold",
+    "category": "Accounts payable",
+    "description": "Send one hold on a supplier invoice to a person allowed to release it, as a task in their Ledgerline inbox. Never sends the same hold twice: if it is already waiting in that person's inbox, says so and sends nothing. Shows a preview unless confirm is true.",
+    "writes": true,
+    "version": "1.0",
+    "services": [
+        "ap_inv_get",
+        "usr_get",
+        "po_pending_appr",
+        "ap_hold_refer"
+    ],
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "ap_no": {
+                "type": "string",
+                "description": "Ledgerline's own number for the invoice, e.g. AP/2026/03390 (explain_hold gives it)"
+            },
+            "hold_code": {
+                "type": "string",
+                "enum": ["H-PRC", "H-QTY", "H-GRN", "H-DUP"],
+                "description": "the hold to send: H-PRC price, H-QTY quantity, H-GRN no goods receipt, H-DUP looks like a duplicate"
+            },
+            "refer_to": {
+                "type": "string",
+                "description": "the user ID of a person allowed to release this hold, e.g. DOKAFOR (explain_hold lists who may release each hold)"
+            },
+            "note": {
+                "type": "string",
+                "description": "optional message for that person, e.g. what the supplier said"
+            },
+            "confirm": {
+                "type": "boolean",
+                "description": "false (default) = preview only, nothing is sent; true = send"
+            }
+        },
+        "required": [
+            "ap_no",
+            "hold_code",
+            "refer_to"
+        ]
+    },
+    "example": {
+        "ap_no": "AP/2026/03390",
+        "hold_code": "H-PRC",
+        "refer_to": "DOKAFOR"
+    },
+    "output_schema": {
+        "type": "object",
+        "properties": {
+            "ok": {
+                "type": "boolean",
+                "description": "true when it worked; false comes with error and next_step"
+            },
+            "ap_no": {
+                "type": "string"
+            },
+            "hold_code": {
+                "type": "string",
+                "enum": ["H-PRC", "H-QTY", "H-GRN", "H-DUP"]
+            },
+            "referred_to": {
+                "type": "object",
+                "description": "the person the hold is (or would be) sent to",
+                "properties": {
+                    "user_id": { "type": "string" },
+                    "name": { "type": "string" },
+                    "role": { "type": "string", "description": "e.g. purchase manager" }
+                },
+                "required": ["user_id", "name", "role"]
+            },
+            "sent": {
+                "type": "boolean",
+                "description": "true only when this call put a new task in the person's inbox"
+            },
+            "already_done": {
+                "type": "boolean",
+                "description": "true when the hold was already waiting in that person's inbox, so nothing new was sent"
+            },
+            "preview": {
+                "type": "boolean",
+                "description": "true when confirm was not given: nothing was sent"
+            },
+            "next_step": {
+                "type": "string",
+                "description": "what to do next: confirm the preview, or wait for the person to release the hold"
+            },
+            "error": {
+                "type": "string",
+                "description": "what went wrong, only when ok is false"
+            },
+            "ledgerline_code": {
+                "type": ["string", "null"],
+                "description": "Ledgerline's own error code, e.g. ERR-AP-0306; empty when the tool itself refused"
+            }
+        },
+        "required": ["ok"]
+    },
+    "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+    },
+    "policy": {
+        "ledgerline_reply_timeout_s": 30,
+        "reads_inside": "retried, at most 2 more times",
+        "on_lost_write_reply": "never resent blindly: read the person's inbox; if the hold is there, return it as sent",
+        "on_busy_before_write": "ok=false with next_step; nothing was sent, so the same call is safe to repeat"
+    }
+}

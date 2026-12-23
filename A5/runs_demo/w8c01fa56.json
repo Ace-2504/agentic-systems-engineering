@@ -1,0 +1,337 @@
+{
+ "id": "w8c01fa56",
+ "trigger": "sweep",
+ "blocks": [
+  {
+   "block": "explain",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "found",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "on_hold",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "releaser",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "refer",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  },
+  {
+   "block": "approval",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 1
+  },
+  {
+   "block": "reply",
+   "retries": 1,
+   "on_fail": "stop",
+   "stop_days": 0
+  }
+ ],
+ "text": "(weekly sweep) AP/2026/03374",
+ "status": "waiting",
+ "at": 5,
+ "facts": {
+  "text": "",
+  "wants_clear": true,
+  "invoice_no": "AP/2026/03374",
+  "supplier": null,
+  "hold_hint": null,
+  "explained": {
+   "invoice_no": "SV/0912",
+   "next_step": null
+  },
+  "matches": null,
+  "ap_no": "AP/2026/03374",
+  "status": "on hold",
+  "holds": [
+   {
+    "code": "H-GRN",
+    "what_is_wrong": "no goods receipt posted yet for order PO/2026/01131",
+    "on_hold_since": "2026-09-07",
+    "may_release": [
+     {
+      "name": "Priya Shah",
+      "role": "accounts payable"
+     },
+     {
+      "name": "Vikram Nair",
+      "role": "financial controller"
+     }
+    ]
+   }
+  ],
+  "payment": {
+   "last_run": "2026-10-02",
+   "cutoff": "2026-10-01",
+   "this_friday": "2026-10-30",
+   "payable_this_friday": false,
+   "why_not": "on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)"
+  },
+  "supplier_name": "Pennine Brakes",
+  "amount": 240720.0,
+  "refer_to": {
+   "H-GRN": "VNAIR"
+  },
+  "referrals": [
+   {
+    "hold": "H-GRN",
+    "to": "VNAIR",
+    "name": "Vikram Nair",
+    "role": "financial controller",
+    "already_done": false
+   }
+  ],
+  "referred_at": "2026-10-26T10:13:04+00:00"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "block": "explain",
+   "title": "Find the invoice and its holds",
+   "kind": "tool",
+   "status": "done",
+   "calls": [
+    {
+     "name": "explain_hold",
+     "args": {
+      "invoice_no": "AP/2026/03374"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "supplier": "Pennine Brakes",
+      "ap_no": "AP/2026/03374",
+      "status": "on hold",
+      "invoice_no": "SV/0912",
+      "amount": 240720.0,
+      "due_date": "2026-10-05",
+      "payment": {
+       "last_run": "2026-10-02",
+       "cutoff": "2026-10-01",
+       "this_friday": "2026-10-30",
+       "payable_this_friday": false,
+       "why_not": "on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)"
+      },
+      "holds": [
+       {
+        "code": "H-GRN",
+        "what_is_wrong": "no goods receipt posted yet for order PO/2026/01131",
+        "on_hold_since": "2026-09-07",
+        "may_release": [
+         {
+          "name": "Priya Shah",
+          "role": "accounts payable"
+         },
+         {
+          "name": "Vikram Nair",
+          "role": "financial controller"
+         }
+        ]
+       }
+      ]
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "AP/2026/03374 \u00b7 on hold \u00b7 1 open hold(s)",
+   "at": "2026-10-26T10:10:44+00:00"
+  },
+  {
+   "n": 2,
+   "block": "found",
+   "title": "Exactly one invoice?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [],
+   "note": "exactly one: AP/2026/03374",
+   "at": "2026-10-26T10:11:19+00:00"
+  },
+  {
+   "n": 3,
+   "block": "on_hold",
+   "title": "Is it on hold?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [],
+   "note": "H-GRN",
+   "at": "2026-10-26T10:11:26+00:00"
+  },
+  {
+   "n": 4,
+   "block": "releaser",
+   "title": "Someone allowed for each hold?",
+   "kind": "gate",
+   "status": "done",
+   "calls": [
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03374",
+      "hold_code": "H-GRN",
+      "refer_to": "PSHAH"
+     },
+     "ok": false,
+     "result": {
+      "ok": false,
+      "error": "Priya Shah entered this invoice (or is asking), so must not release a hold on it.",
+      "next_step": "Send it to the next person allowed to release it; explain_hold lists them.",
+      "ledgerline_code": ""
+     },
+     "attempt": 1
+    },
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03374",
+      "hold_code": "H-GRN",
+      "refer_to": "VNAIR"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03374",
+      "hold_code": "H-GRN",
+      "referred_to": {
+       "user_id": "VNAIR",
+       "name": "Vikram Nair",
+       "role": "financial controller"
+      },
+      "sent": false,
+      "already_done": false,
+      "preview": true,
+      "next_step": "Nothing has been sent. Call again with confirm=true to send the H-GRN hold to Vikram Nair."
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "H-GRN \u2192 VNAIR",
+   "at": "2026-10-26T10:11:33+00:00"
+  },
+  {
+   "n": 5,
+   "block": "refer",
+   "title": "Send each hold to its person",
+   "kind": "tool",
+   "status": "done",
+   "calls": [
+    {
+     "name": "refer_hold",
+     "args": {
+      "ap_no": "AP/2026/03374",
+      "hold_code": "H-GRN",
+      "refer_to": "VNAIR",
+      "confirm": true
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "ap_no": "AP/2026/03374",
+      "hold_code": "H-GRN",
+      "referred_to": {
+       "user_id": "VNAIR",
+       "name": "Vikram Nair",
+       "role": "financial controller"
+      },
+      "sent": true,
+      "already_done": false,
+      "next_step": "Waiting for Vikram Nair to release it in Ledgerline. Check later with explain_hold."
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "H-GRN \u2192 VNAIR",
+   "at": "2026-10-26T10:12:15+00:00"
+  },
+  {
+   "n": 6,
+   "block": "approval",
+   "title": "Every hold released?",
+   "kind": "approval",
+   "status": "waiting",
+   "calls": [
+    {
+     "name": "explain_hold",
+     "args": {
+      "invoice_no": "AP/2026/03374"
+     },
+     "ok": true,
+     "result": {
+      "ok": true,
+      "supplier": "Pennine Brakes",
+      "ap_no": "AP/2026/03374",
+      "status": "on hold",
+      "invoice_no": "SV/0912",
+      "amount": 240720.0,
+      "due_date": "2026-10-05",
+      "payment": {
+       "last_run": "2026-10-02",
+       "cutoff": "2026-10-01",
+       "this_friday": "2026-10-30",
+       "payable_this_friday": false,
+       "why_not": "on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)"
+      },
+      "holds": [
+       {
+        "code": "H-GRN",
+        "what_is_wrong": "no goods receipt posted yet for order PO/2026/01131",
+        "on_hold_since": "2026-09-07",
+        "may_release": [
+         {
+          "name": "Priya Shah",
+          "role": "accounts payable"
+         },
+         {
+          "name": "Vikram Nair",
+          "role": "financial controller"
+         }
+        ]
+       }
+      ]
+     },
+     "attempt": 1
+    }
+   ],
+   "note": "Waiting: H-GRN",
+   "at": "2026-10-26T11:15:17+00:00",
+   "waiting_for": {
+    "doc": "AP/2026/03374",
+    "holds": [
+     "H-GRN"
+    ],
+    "since": "2026-10-26T10:13:04+00:00"
+   }
+  }
+ ],
+ "waiting_for": {
+  "doc": "AP/2026/03374",
+  "holds": [
+   "H-GRN"
+  ],
+  "since": "2026-10-26T10:13:04+00:00"
+ },
+ "reply": "Pennine Brakes's invoice SV/0912: the goods receipt hold with Vikram Nair. It has missed the cut-off (1st Oct) for the last run before its due date, so it will be paid late. I'll check again at the next tick.",
+ "model_calls": 0,
+ "tool_calls": 6,
+ "tokens_in": 0,
+ "tokens_out": 0,
+ "seconds": 0.002,
+ "saved_bytes": 6073
+}

@@ -1,0 +1,51 @@
+== 1. A run that waits ==
+  started from Priya's message (block 1: the model): "Get Voltway Cells' invoice 4471 cleared"
+  status: waiting · at step 7 · model calls 1 · tool calls 6 · tokens 212+39
+   1. Read the request                   done     {"wants_clear": true, "invoice_no": "4471", "supplier": "Voltway Cells", "hold_hint": null}
+   2. Find the invoice and its holds     done     AP/2026/03390 · on hold · 2 open hold(s)
+   3. Exactly one invoice?               done     exactly one: AP/2026/03390
+   4. Is it on hold?                     done     H-QTY, H-PRC
+   5. Someone allowed for each hold?     done     H-QTY → GPAWAR, H-PRC → DOKAFOR
+   6. Send each hold to its person       done     H-QTY → GPAWAR; H-PRC → DOKAFOR
+   7. Every hold released?               waiting  Waiting: H-QTY, H-PRC
+  reply: Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold with Ganesh Pawar; the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick.
+  saved: wae57a643.json, 7938 bytes (compact JSON; 10164 bytes on disk, indented)
+  Daniel's and Ganesh's inboxes: [{"appr_id": 3, "approver": "GPAWAR", "comment": "H-QTY"}, {"appr_id": 4, "approver": "DOKAFOR", "comment": "H-PRC"}]
+
+== 2. The same input again: nothing is created twice ==
+  status: waiting · at step 7 · model calls 1 · tool calls 6 · tokens 212+39
+   1. Read the request                   done     {"wants_clear": true, "invoice_no": "4471", "supplier": "Voltway Cells", "hold_hint": null}
+   2. Find the invoice and its holds     done     AP/2026/03390 · on hold · 2 open hold(s)
+   3. Exactly one invoice?               done     exactly one: AP/2026/03390
+   4. Is it on hold?                     done     H-QTY, H-PRC
+   5. Someone allowed for each hold?     done     H-QTY → GPAWAR, H-PRC → DOKAFOR
+   6. Send each hold to its person       done     H-QTY → GPAWAR (already waiting); H-PRC → DOKAFOR (already waiting)
+   7. Every hold released?               waiting  Waiting: H-QTY, H-PRC
+  reply: Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold with Ganesh Pawar; the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick.
+  referrals in Ledgerline after two runs: 2 [{"appr_id": 3, "approver": "GPAWAR", "comment": "H-QTY"}, {"appr_id": 4, "approver": "DOKAFOR", "comment": "H-PRC"}]
+
+== 3. Ganesh releases the quantity hold; an hour later, a tick resumes the run ==
+  tick at 2026-10-26T10:09: resumed 2 run(s), swept ['AP/2026/03374'], skipped ['AP/2026/03390']
+  status: waiting · at step 7 · model calls 1 · tool calls 7 · tokens 212+39
+   1. Read the request                   done     {"wants_clear": true, "invoice_no": "4471", "supplier": "Voltway Cells", "hold_hint": null}
+   2. Find the invoice and its holds     done     AP/2026/03390 · on hold · 2 open hold(s)
+   3. Exactly one invoice?               done     exactly one: AP/2026/03390
+   4. Is it on hold?                     done     H-QTY, H-PRC
+   5. Someone allowed for each hold?     done     H-QTY → GPAWAR, H-PRC → DOKAFOR
+   6. Send each hold to its person       done     H-QTY → GPAWAR; H-PRC → DOKAFOR
+   7. Every hold released?               waiting  Waiting: H-PRC
+  reply: Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick.
+
+== 4. Daniel releases the price hold; the next tick finishes the run ==
+  finished w45b5b72e: done
+  finished wae57a643: done
+  status: done · at step 9 · model calls 1 · tool calls 8 · tokens 212+39
+   1. Read the request                   done     {"wants_clear": true, "invoice_no": "4471", "supplier": "Voltway Cells", "hold_hint": null}
+   2. Find the invoice and its holds     done     AP/2026/03390 · on hold · 2 open hold(s)
+   3. Exactly one invoice?               done     exactly one: AP/2026/03390
+   4. Is it on hold?                     done     H-QTY, H-PRC
+   5. Someone allowed for each hold?     done     H-QTY → GPAWAR, H-PRC → DOKAFOR
+   6. Send each hold to its person       done     H-QTY → GPAWAR; H-PRC → DOKAFOR
+   7. Every hold released?               done     all released; invoice clear to pay
+   8. Tell Priya                         done     The price and quantity holds on Voltway Cells Pvt. Ltd.'s invoice 4471 are released. It is clear to pay, in the 13th Nov run.
+  reply: The price and quantity holds on Voltway Cells Pvt. Ltd.'s invoice 4471 are released. It is clear to pay, in the 13th Nov run.

@@ -1,0 +1,253 @@
+[
+ {
+  "who": "workflow",
+  "case": "R1",
+  "model_calls": 1,
+  "tokens_in": 213,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold was rejected by Daniel Okafor (purchase manager): \"We never agreed the new price\". Vikram Nair (financial controller) has been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r1",
+  "case": "R1",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold was rejected by Daniel Okafor (purchase manager): \"We never agreed the new price\". Vikram Nair (financial controller) has been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r2",
+  "case": "R1",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold was rejected by Daniel Okafor (purchase manager): \"We never agreed the new price\". Vikram Nair (financial controller) has been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r3",
+  "case": "R1",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold was rejected by Daniel Okafor (purchase manager): \"We never agreed the new price\". Vikram Nair (financial controller) has been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "agent r1",
+  "case": "R1",
+  "model_calls": 6,
+  "tokens_in": 11994,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The price hold (H-PRC) on Voltway Cells invoice 4471 has been rejected by Daniel Okafor because \"We never agreed the new price\". \n\nI have informed Vikram Nair (financial controller) about this rejection. As per the rules, I will not send any further holds for this invoice."
+ },
+ {
+  "who": "agent r2",
+  "case": "R1",
+  "model_calls": 6,
+  "tokens_in": 11994,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The price hold (H-PRC) on Voltway Cells invoice 4471 has been rejected by Daniel Okafor because \"We never agreed the new price\". \n\nI have informed Vikram Nair (financial controller) about this rejection. As per the rules, I will not send any further holds for this invoice."
+ },
+ {
+  "who": "agent r3",
+  "case": "R1",
+  "model_calls": 6,
+  "tokens_in": 11994,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The price hold (H-PRC) on Voltway Cells invoice 4471 has been rejected by Daniel Okafor because \"We never agreed the new price\". \n\nI have informed Vikram Nair (financial controller) about this rejection. As per the rules, I will not send any further holds for this invoice."
+ },
+ {
+  "who": "workflow",
+  "case": "R2",
+  "model_calls": 1,
+  "tokens_in": 213,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold was rejected by Ganesh Pawar (stores): \"300 packs were damaged or missing\". Vikram Nair (financial controller) and Daniel Okafor (purchase manager) have been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r1",
+  "case": "R2",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold was rejected by Ganesh Pawar (stores): \"300 packs were damaged or missing\". Vikram Nair (financial controller) and Daniel Okafor (purchase manager) have been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r2",
+  "case": "R2",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold was rejected by Ganesh Pawar (stores): \"300 packs were damaged or missing\". Vikram Nair (financial controller) and Daniel Okafor (purchase manager) have been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "tool r3",
+  "case": "R2",
+  "model_calls": 1,
+  "tokens_in": 795,
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold was rejected by Ganesh Pawar (stores): \"300 packs were damaged or missing\". Vikram Nair (financial controller) and Daniel Okafor (purchase manager) have been informed. The invoice stays on hold and nothing more will be sent."
+ },
+ {
+  "who": "agent r1",
+  "case": "R2",
+  "model_calls": 6,
+  "tokens_in": 12022,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The quantity hold (H-QTY) on Voltway Cells invoice 4471 has been rejected by Ganesh Pawar because 300 packs were damaged or missing.\n\nI have informed Vikram Nair and Daniel Okafor of this rejection. As per the rules, no further holds on this invoice will be sent."
+ },
+ {
+  "who": "agent r2",
+  "case": "R2",
+  "model_calls": 6,
+  "tokens_in": 12022,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The quantity hold (H-QTY) on Voltway Cells invoice 4471 has been rejected by Ganesh Pawar because 300 packs were damaged or missing.\n\nI have informed Vikram Nair and Daniel Okafor of this rejection. As per the rules, no further holds on this invoice will be sent."
+ },
+ {
+  "who": "agent r3",
+  "case": "R2",
+  "model_calls": 6,
+  "tokens_in": 12022,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold",
+   "inform_rejection"
+  ],
+  "end": "answered",
+  "right": true,
+  "why": "tables and reply as expected",
+  "informed": [
+   "vikram.nair",
+   "daniel.okafor"
+  ],
+  "referrals": 2,
+  "released": 0,
+  "reply": "The quantity hold (H-QTY) on Voltway Cells invoice 4471 has been rejected by Ganesh Pawar because 300 packs were damaged or missing.\n\nI have informed Vikram Nair and Daniel Okafor of this rejection. As per the rules, no further holds on this invoice will be sent."
+ }
+]

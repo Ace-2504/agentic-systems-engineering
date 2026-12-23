@@ -1,0 +1,67 @@
+{
+    "name": "clear_hold",
+    "title": "Clear hold",
+    "category": "Accounts payable",
+    "description": "Get one held supplier invoice cleared. Runs the whole clear_hold workflow: finds the invoice, sends each open hold to a person allowed to release it, and saves the run so the scheduler can watch it. It never releases a hold itself. Use it when the user asks to clear, release, push or chase an invoice, not for a question. Shows a preview unless confirm is true.",
+    "writes": true,
+    "version": "1.0",
+    "services": ["ap_inv_list", "ap_inv_get", "usr_get", "po_pending_appr", "ap_hold_refer", "ntf_send"],
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "invoice_no": {
+                "type": "string",
+                "description": "the invoice number as the user wrote it, e.g. 4471, SV/0912 or AP/2026/03390"
+            },
+            "supplier": {
+                "type": "string",
+                "description": "the supplier's name as the user wrote it, e.g. Voltway Cells; leave it out if they did not give one"
+            },
+            "hold": {
+                "type": "string",
+                "enum": ["price", "quantity", "receipt", "duplicate"],
+                "description": "only when the user asks for that one hold by name, e.g. 'the price hold'. A message that only mentions a price, a quantity or a receipt does not name a hold: leave it out, and every open hold is sent"
+            },
+            "confirm": {
+                "type": "boolean",
+                "description": "false (default) = preview only, nothing is sent; true = run the workflow"
+            }
+        },
+        "required": ["invoice_no"]
+    },
+    "example": {"invoice_no": "4471", "supplier": "Voltway Cells", "confirm": true},
+    "output_schema": {
+        "type": "object",
+        "properties": {
+            "ok": {"type": "boolean", "description": "false when the workflow failed; error and next_step say why"},
+            "status": {"type": "string", "enum": ["waiting", "done", "stopped", "failed"], "description": "how the run ended"},
+            "ap_no": {"type": ["string", "null"], "description": "Ledgerline's own number for the invoice"},
+            "sent": {
+                "type": "array",
+                "description": "who has each hold; empty when the workflow stopped before sending",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "hold": {"type": "string", "enum": ["H-PRC", "H-QTY", "H-GRN", "H-DUP"]},
+                        "to": {"type": "string"},
+                        "already_done": {"type": "boolean", "description": "true when it was already waiting for them"}
+                    },
+                    "required": ["hold", "to", "already_done"]
+                }
+            },
+            "already_running": {"type": "boolean", "description": "true when a saved run was already watching this invoice, so it was checked again and no second run was started"},
+            "preview": {"type": "boolean", "description": "true when confirm was not given: nothing was sent"},
+            "reply": {"type": "string", "description": "the workflow's own answer to the user; shown as it is, not reworded"},
+            "error": {"type": "string", "description": "what went wrong, only when ok is false"},
+            "next_step": {"type": "string", "description": "what to do next"},
+            "ledgerline_code": {"type": ["string", "null"], "description": "Ledgerline's own error code; empty when the tool itself refused"}
+        },
+        "required": ["ok"]
+    },
+    "annotations": {"readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false},
+    "policy": {
+        "ledgerline_reply_timeout_s": 30,
+        "steps_inside": "the workflow retries a lost reply once; each tool it calls is safe to repeat",
+        "on_repeat": "an invoice with a waiting run is checked again, not started twice; refer_hold never sends the same hold twice"
+    }
+}

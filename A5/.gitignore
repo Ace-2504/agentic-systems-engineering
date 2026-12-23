@@ -1,0 +1,13 @@
+# keys: never commit
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# made when the code runs
+/runs/
+/agent_runs/
+/rejections/

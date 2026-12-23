@@ -1,0 +1,698 @@
+[
+ {
+  "who": "workflow",
+  "job": "J1",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 1,
+  "tool_calls": 6,
+  "tokens_in": 180,
+  "tokens_out": 39,
+  "seconds": 69.7,
+  "model_seconds": 69.3,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold"
+  ],
+  "status": "waiting",
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the quantity hold with Ganesh Pawar; the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick."
+ },
+ {
+  "who": "workflow",
+  "job": "J2",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "model_calls": 1,
+  "tool_calls": 5,
+  "tokens_in": 185,
+  "tokens_out": 40,
+  "seconds": 86.8,
+  "model_seconds": 78.8,
+  "waited": 15,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold"
+  ],
+  "status": "waiting",
+  "reply": "Pennine Brakes's invoice SV/0912: the goods receipt hold with Vikram Nair. It has missed the cut-off (1st Oct) for the last run before its due date, so it will be paid late. I'll check again at the next tick."
+ },
+ {
+  "who": "workflow",
+  "job": "J3",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 1,
+  "tool_calls": 1,
+  "tokens_in": 186,
+  "tokens_out": 39,
+  "seconds": 2.4,
+  "model_seconds": 1.9,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "status": "stopped",
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 3815 is not on hold: it is paid. Nothing was sent."
+ },
+ {
+  "who": "workflow",
+  "job": "J4",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 1,
+  "tool_calls": 1,
+  "tokens_in": 177,
+  "tokens_out": 36,
+  "seconds": 1.7,
+  "model_seconds": 1.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "status": "stopped",
+  "reply": "2 suppliers used invoice number 4471. Ask the user which: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd."
+ },
+ {
+  "who": "workflow",
+  "job": "J5",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "model_calls": 1,
+  "tool_calls": 4,
+  "tokens_in": 194,
+  "tokens_out": 40,
+  "seconds": 1.7,
+  "model_seconds": 1.7,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold",
+   "explain_hold"
+  ],
+  "status": "waiting",
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471: the price hold with Daniel Okafor. It must clear by 12th Nov for the 13th Nov run. I'll check again at the next tick."
+ },
+ {
+  "who": "workflow",
+  "job": "J6",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 1,
+  "tool_calls": 1,
+  "tokens_in": 184,
+  "tokens_out": 39,
+  "seconds": 1.8,
+  "model_seconds": 1.8,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "status": "done",
+  "reply": "Voltway Cells Pvt. Ltd.'s invoice 4471 has 2 open hold(s). quantity (18,000 billed, 17,700 accepted): Ganesh Pawar (stores) or Vikram Nair (financial controller); price (billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)): Daniel Okafor (purchase manager) or Vikram Nair (financial controller). Nothing was sent."
+ },
+ {
+  "who": "agent r1",
+  "job": "J1",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3707,
+  "tokens_out": 231,
+  "seconds": 8.3,
+  "model_seconds": 8.3,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1594,
+  "reply": "I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\n\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r1",
+  "job": "J2",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_in": 4835,
+  "tokens_out": 189,
+  "seconds": 7.6,
+  "model_seconds": 7.6,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1480,
+  "reply": "The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r1",
+  "job": "J3",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1854,
+  "tokens_out": 48,
+  "seconds": 2.7,
+  "model_seconds": 2.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 994,
+  "reply": "Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r1",
+  "job": "J4",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1917,
+  "tokens_out": 55,
+  "seconds": 2.7,
+  "model_seconds": 2.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1066,
+  "reply": "Two suppliers have used invoice number 4471. Which one would you like me to clear: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r1",
+  "job": "J5",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3767,
+  "tokens_out": 240,
+  "seconds": 15.9,
+  "model_seconds": 15.9,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1626,
+  "reply": "I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\n\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n\nBoth must be cleared by **Friday 13 November** to be paid by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r1",
+  "job": "J6",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2121,
+  "tokens_out": 102,
+  "seconds": 4.1,
+  "model_seconds": 4.0,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1263,
+  "reply": "The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\n\n*   **Quantity hold (H-QTY):** Ganesh Pawar or Vikram Nair.\n*   **Price hold (H-PRC):** Daniel Okafor or Vikram Nair.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J1",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3707,
+  "tokens_out": 231,
+  "seconds": 8.3,
+  "model_seconds": 8.3,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1594,
+  "reply": "I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\n\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J2",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_in": 4835,
+  "tokens_out": 189,
+  "seconds": 8.3,
+  "model_seconds": 8.3,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1480,
+  "reply": "The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J3",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1854,
+  "tokens_out": 48,
+  "seconds": 2.7,
+  "model_seconds": 2.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 994,
+  "reply": "Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J4",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1917,
+  "tokens_out": 55,
+  "seconds": 2.8,
+  "model_seconds": 2.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1066,
+  "reply": "Two suppliers have used invoice number 4471. Which one would you like me to clear: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J5",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3767,
+  "tokens_out": 240,
+  "seconds": 351.5,
+  "model_seconds": 247.8,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1626,
+  "reply": "I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\n\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n\nBoth must be cleared by **Friday 13 November** to be paid by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r2",
+  "job": "J6",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2121,
+  "tokens_out": 102,
+  "seconds": 5.0,
+  "model_seconds": 4.3,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1263,
+  "reply": "The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\n\n*   **Quantity hold (H-QTY):** Ganesh Pawar or Vikram Nair.\n*   **Price hold (H-PRC):** Daniel Okafor or Vikram Nair.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J1",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3707,
+  "tokens_out": 231,
+  "seconds": 8.4,
+  "model_seconds": 8.4,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1594,
+  "reply": "I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\n\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J2",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_in": 4835,
+  "tokens_out": 189,
+  "seconds": 7.8,
+  "model_seconds": 7.8,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1480,
+  "reply": "The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J3",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1854,
+  "tokens_out": 48,
+  "seconds": 2.5,
+  "model_seconds": 2.5,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 994,
+  "reply": "Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J4",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 1917,
+  "tokens_out": 55,
+  "seconds": 2.7,
+  "model_seconds": 2.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1066,
+  "reply": "Two suppliers have used invoice number 4471. Which one would you like me to clear: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J5",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 3767,
+  "tokens_out": 240,
+  "seconds": 9.0,
+  "model_seconds": 8.9,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "end": "paused",
+  "max_input": 1626,
+  "reply": "I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\n\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n\nBoth must be cleared by **Friday 13 November** to be paid by the due date.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ },
+ {
+  "who": "agent r3",
+  "job": "J6",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2121,
+  "tokens_out": 102,
+  "seconds": 256.4,
+  "model_seconds": 241.5,
+  "waited": 15,
+  "path": [
+   "explain_hold"
+  ],
+  "end": "answered",
+  "max_input": 1263,
+  "reply": "The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\n\n*   **Quantity hold (H-QTY):** Ganesh Pawar or Vikram Nair.\n*   **Price hold (H-PRC):** Daniel Okafor or Vikram Nair.",
+  "settings": {
+   "max_steps": 8,
+   "budget": 30000,
+   "tools": [
+    "explain_hold",
+    "refer_hold"
+   ],
+   "prompt": "full",
+   "custom_prompt": null,
+   "pause": true,
+   "recovery": true
+  }
+ }
+]
