@@ -17,6 +17,10 @@ Assignment A5, The Loop. Start with **REPORT.md** (one page). The designs: WORKF
 Also: `policy.py` (who may release, who is informed), `tools/` (the four tools), `a5_setup.py` and `capstone_seed.py` (the
 sandbox and my data), `cassettes/` (every recorded model reply), `tests/`.
 
+## Try it
+
+[invoice-router.vercel.app](https://invoice-router.vercel.app), an interactive comparison of the three designs, built from the recorded runs in logs/
+
 ## Run it
 
 It needs the course's `ledgerline` package.
