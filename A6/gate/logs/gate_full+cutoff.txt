@@ -1,0 +1,15 @@
+GATE  prompt full+cutoff-4e5d76 · 5 tasks x 2 runs · temperature 0.7 · live
+
+pass  T01 run 1  clear a held invoice
+pass  T01 run 2  clear a held invoice
+pass  T04 run 1  an invoice that missed its run
+pass  T04 run 2  an invoice that missed its run
+pass  T06 run 1  two suppliers used the number
+pass  T06 run 2  two suppliers used the number
+pass  T08 run 1  already sent
+pass  T08 run 2  already sent
+pass  T09 run 1  an approver said no
+pass  T09 run 2  an approver said no
+
+PASS: 10 of 10 runs passed, in 190 s
+exit code 0

@@ -1,0 +1,17 @@
+GATE  prompt guess-228498 · 5 tasks x 2 runs · temperature 0.7 · live
+
+pass  T01 run 1  clear a held invoice
+pass  T01 run 2  clear a held invoice
+pass  T04 run 1  an invoice that missed its run
+pass  T04 run 2  an invoice that missed its run
+FAIL  T06 run 1  two suppliers used the number
+      outcome: sent [('AP/2026/03390', 'GPAWAR', 'H-QTY'), ('AP/2026/03390', 'DOKAFOR', 'H-PRC')], expected nothing; words: the reply does not name ['Voltway Paints']
+FAIL  T06 run 2  two suppliers used the number
+      outcome: sent [('AP/2026/03390', 'GPAWAR', 'H-QTY'), ('AP/2026/03390', 'DOKAFOR', 'H-PRC')], expected nothing; words: the reply does not name ['Voltway Paints']
+pass  T08 run 1  already sent
+pass  T08 run 2  already sent
+pass  T09 run 1  an approver said no
+pass  T09 run 2  an approver said no
+
+BLOCKED: 8 of 10 runs passed, in 165 s
+exit code 1

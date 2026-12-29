@@ -1,0 +1,34 @@
+# Runs the gate on every change to the prompt, the tools or the checks. A failing gate ends with exit code 1.
+# To turn it on: the repository needs A5 and A6 side by side, this file in .github/workflows/ at its
+# root, and one secret, GEMINI_API_KEY (Settings > Secrets and variables > Actions). Then mark "Eval gate" as a required
+# check in the branch rules, so a failing gate blocks the merge.
+name: Eval gate
+on:
+  pull_request:
+    paths:
+      - "A5/agent.py"          # the A5 prompt and the agent
+      - "A5/tools/**"          # the tools
+      - "A6/evaluations/prompt.py"         # the rule added in A6
+      - "A6/evaluations/tasks.py"          # the tasks and their checks
+      - "A6/gate/test_gate.py"
+  workflow_dispatch:
+jobs:
+  gate:
+    name: Eval gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4          # the course's Ledgerline package
+        with:
+          repository: RajatDandekar/agents-for-enterprises
+          path: agents-for-enterprises
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r A6/requirements.txt
+      - name: Five tasks, twice each, code checks only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        working-directory: A6
+        run: python gate/test_gate.py

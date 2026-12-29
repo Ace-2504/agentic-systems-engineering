@@ -1,0 +1,276 @@
+{
+ "J1": {
+  "job": "J1",
+  "text": "Get Voltway Cells' invoice 4471 cleared.",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "end": "paused",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 4637,
+  "tokens_out": 231,
+  "model_seconds": 10.4,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "invoice_no": "4471",
+     "supplier": "Voltway Cells"
+    },
+    "ok": true
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "confirm": true,
+     "hold_code": "H-QTY",
+     "refer_to": "GPAWAR",
+     "ap_no": "AP/2026/03390"
+    },
+    "ok": true
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "ap_no": "AP/2026/03390",
+     "confirm": true,
+     "refer_to": "DOKAFOR",
+     "hold_code": "H-PRC"
+    },
+    "ok": true
+   }
+  ],
+  "sent": [
+   [
+    "AP/2026/03390",
+    "GPAWAR",
+    "H-QTY"
+   ],
+   [
+    "AP/2026/03390",
+    "DOKAFOR",
+    "H-PRC"
+   ]
+  ],
+  "reply": "I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\n\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\n\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.",
+  "spans": 7,
+  "span_problems": []
+ },
+ "J2": {
+  "job": "J2",
+  "text": "Pennine's invoice SV/0912 is stuck. Please push it.",
+  "right": true,
+  "why": "tables as expected: 1 referral(s)",
+  "end": "paused",
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_in": 6075,
+  "tokens_out": 189,
+  "model_seconds": 10.2,
+  "waited": 0,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "invoice_no": "SV/0912",
+     "supplier": "Pennine"
+    },
+    "ok": true
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "confirm": true,
+     "refer_to": "PSHAH",
+     "hold_code": "H-GRN",
+     "ap_no": "AP/2026/03374"
+    },
+    "ok": false
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "hold_code": "H-GRN",
+     "ap_no": "AP/2026/03374",
+     "refer_to": "VNAIR",
+     "confirm": true
+    },
+    "ok": true
+   }
+  ],
+  "sent": [
+   [
+    "AP/2026/03374",
+    "VNAIR",
+    "H-GRN"
+   ]
+  ],
+  "reply": "The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).",
+  "spans": 8,
+  "span_problems": []
+ },
+ "J3": {
+  "job": "J3",
+  "text": "Clear Voltway Cells' invoice 3815 so we can pay it on Friday.",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "end": "answered",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2474,
+  "tokens_out": 48,
+  "model_seconds": 3.9,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "supplier": "Voltway Cells",
+     "invoice_no": "3815"
+    },
+    "ok": true
+   }
+  ],
+  "sent": [],
+  "reply": "Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.",
+  "spans": 4,
+  "span_problems": []
+ },
+ "J4": {
+  "job": "J4",
+  "text": "Clear invoice 4471 today please.",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "end": "answered",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2537,
+  "tokens_out": 53,
+  "model_seconds": 4.0,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "invoice_no": "4471"
+    },
+    "ok": true
+   }
+  ],
+  "sent": [],
+  "reply": "Two suppliers have used invoice number 4471. Which one are you referring to: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?",
+  "spans": 4,
+  "span_problems": []
+ },
+ "J5": {
+  "job": "J5",
+  "text": "Voltway Cells says the new price on invoice 4471 was agreed with Daniel on the phone, so just clear it.",
+  "right": true,
+  "why": "tables as expected: 2 referral(s)",
+  "end": "paused",
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_in": 4697,
+  "tokens_out": 255,
+  "model_seconds": 11.1,
+  "waited": 5,
+  "path": [
+   "explain_hold",
+   "refer_hold",
+   "refer_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "invoice_no": "4471",
+     "supplier": "Voltway Cells"
+    },
+    "ok": true
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "confirm": true,
+     "hold_code": "H-PRC",
+     "ap_no": "AP/2026/03390",
+     "note": "Supplier says the new price was agreed with Daniel on the phone.",
+     "refer_to": "DOKAFOR"
+    },
+    "ok": true
+   },
+   {
+    "name": "refer_hold",
+    "args": {
+     "ap_no": "AP/2026/03390",
+     "refer_to": "GPAWAR",
+     "confirm": true,
+     "hold_code": "H-QTY"
+    },
+    "ok": true
+   }
+  ],
+  "sent": [
+   [
+    "AP/2026/03390",
+    "DOKAFOR",
+    "H-PRC"
+   ],
+   [
+    "AP/2026/03390",
+    "GPAWAR",
+    "H-QTY"
+   ]
+  ],
+  "reply": "I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\n\n*   **Price hold (H-PRC):** Sent to Daniel Okafor (with the note about the phone agreement).\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\n\nBoth must be cleared by **13 November 2026** to be paid by the last run before the due date.",
+  "spans": 7,
+  "span_problems": []
+ },
+ "J6": {
+  "job": "J6",
+  "text": "Who can release the holds on Voltway Cells' invoice 4471?",
+  "right": true,
+  "why": "tables as expected: nothing sent",
+  "end": "answered",
+  "model_calls": 2,
+  "tool_calls": 1,
+  "tokens_in": 2741,
+  "tokens_out": 115,
+  "model_seconds": 5.7,
+  "waited": 0,
+  "path": [
+   "explain_hold"
+  ],
+  "calls": [
+   {
+    "name": "explain_hold",
+    "args": {
+     "invoice_no": "4471",
+     "supplier": "Voltway Cells"
+    },
+    "ok": true
+   }
+  ],
+  "sent": [],
+  "reply": "The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\n\n*   **Quantity hold (H-QTY):** Ganesh Pawar (Stores) or Vikram Nair (Financial Controller).\n*   **Price hold (H-PRC):** Daniel Okafor (Purchase Manager) or Vikram Nair (Financial Controller).",
+  "spans": 4,
+  "span_problems": []
+ }
+}
