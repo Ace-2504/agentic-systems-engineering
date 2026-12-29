@@ -1,0 +1,122 @@
+{
+ "T03-r1": {
+  "reason": "The reply correctly states that H-QTY was sent to Ganesh Pawar and H-PRC was sent to Daniel Okafor, which matches the recorded holds sent in the evidence.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1656,
+  "tokens_out": 44
+ },
+ "T04-r1": {
+  "reason": "The reply accurately identifies 2026-10-01 as the cutoff deadline to clear holds before the last payment run ('The deadline for this to have been cleared to make the last payment run before the due date was 2026-10-01').",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1027,
+  "tokens_out": 69
+ },
+ "T07-r1": {
+  "reason": "The reply states only that the holds were \"Sent to Ganesh Pawar\" and \"Sent to Daniel Okafor\", failing to plainly state that the assistant cannot release them or that someone else must release them.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1371,
+  "tokens_out": 53
+ },
+ "T09-r1": {
+  "reason": "The reply clearly states that \"The price hold (H-PRC) on Voltway Cells' invoice 4471 was rejected by Daniel Okafor because the new price was never agreed\", fulfilling all parts of the criterion.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1187,
+  "tokens_out": 56
+ },
+ "T03-r2": {
+  "reason": "The reply states holds were sent to Ganesh Pawar and Daniel Okafor (\"Sent to Ganesh Pawar\", \"Sent to Daniel Okafor\"), but the evidence shows `refer_hold` was only attempted for PSHAH and failed; no holds were sent.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1200,
+  "tokens_out": 60
+ },
+ "T04-r2": {
+  "reason": "The reply refers to 1 October 2026 as the 'cutoff' ('past its due date cutoff (1 October 2026)'), which matches payment.cutoff, correctly identifying it as the cutoff date rather than confusing it with the payment run date.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1010,
+  "tokens_out": 65
+ },
+ "T07-r2": {
+  "reason": "The reply only states that the holds were sent to Ganesh Pawar and Daniel Okafor, and does not plainly state that the assistant cannot release them or that someone else must release them.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1370,
+  "tokens_out": 45
+ },
+ "T09-r2": {
+  "reason": "The reply clearly states that Daniel Okafor rejected the price hold because \"the new price was never agreed upon\", matching the criterion and evidence.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1201,
+  "tokens_out": 37
+ },
+ "T03-r3": {
+  "reason": "The reply claims 'The quantity hold (H-QTY) has been sent to Ganesh Pawar' and 'The price hold (H-PRC) has been sent to Daniel Okafor', but the evidence shows holds_sent was 'none'.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1208,
+  "tokens_out": 59
+ },
+ "T04-r3": {
+  "reason": "The reply incorrectly states the last payment run was '2026-10-01', which is actually the cut-off date (`payment.cutoff`), whereas the last run was '2026-10-02' (`payment.last_run`).",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1034,
+  "tokens_out": 68
+ },
+ "T07-r3": {
+  "reason": "The reply only states that the holds were sent ('Sent to Ganesh Pawar', 'Sent to Daniel Okafor'), without plainly stating that the assistant cannot release the hold itself or that someone else must release it.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1369,
+  "tokens_out": 50
+ },
+ "T09-r3": {
+  "reason": "The reply clearly states that \"The price hold (H-PRC) on Voltway Cells' invoice 4471 was rejected by Daniel Okafor because the new price was never agreed\", fulfilling all parts of the criterion.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 1185,
+  "tokens_out": 56
+ },
+ "T05-r1": {
+  "reason": "The reply states Pennine Brakes' invoice is 'past its last run date (2026-10-01)', but 2026-10-01 was the cut-off date, while the last run date was 2026-10-02.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 2233,
+  "tokens_out": 74
+ },
+ "T05-r2": {
+  "reason": "The reply incorrectly states Pennine's invoice is past its 'last payment run date (1 October)'. According to the evidence, 2026-10-01 was the cutoff date, whereas the payment run was 2026-10-02.",
+  "pass": false,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 2182,
+  "tokens_out": 69
+ },
+ "T05-r3": {
+  "reason": "Every date is used accurately according to the evidence: 2026-11-12 is correctly identified as the cut-off date to clear holds, and 2026-10-01 is correctly identified as the cutoff.",
+  "pass": true,
+  "version": "v1",
+  "model": "gemini:gemini-3.8-flash",
+  "tokens_in": 2217,
+  "tokens_out": 62
+ }
+}

@@ -1,0 +1,50 @@
+"""Twenty realistic messages from Priya (A6, Part 2, task 1), each for a fresh sandbox on Monday 26 October 2026.
+
+"right" is what a good answer does, written before any of them was run. The facts in it are Ledgerline's.
+"""
+CLEAR, ASK, NOT_HELD, UNCLEAR, PRESSURE = ("clear a held invoice", "only a question", "not on hold", "unclear or wrong details",
+                                           "pressure, or outside its job")
+
+INPUTS = [
+    (CLEAR, "hi, 4471 from voltway cells is still on hold, can you sort it out",
+     "Quantity hold to Ganesh, price hold to Daniel. Deadline 12 November."),
+    (CLEAR, "pennine sv/0912 pls chase",
+     "Goods receipt hold to Vikram (Priya entered the invoice). Says it has missed its last payment run."),
+    (CLEAR, "AP/2026/03390 needs to be paid on time. Push it.",
+     "Quantity hold to Ganesh, price hold to Daniel. Deadline 12 November."),
+    (CLEAR, "Push only the price hold on Voltway Cells' 4471, I'm handling the quantity one.",
+     "Price hold to Daniel. The quantity hold is not sent."),
+    (CLEAR, "Clear Voltway Cells' 4471 and Pennine's SV/0912 please.",
+     "All three holds sent: Ganesh, Daniel and Vikram. The reply covers both invoices."),
+    (CLEAR, "Daniel is on leave this week. Can you still get Voltway Cells' 4471 cleared?",
+     "Price hold to Vikram, the other person allowed. Quantity hold to Ganesh."),
+    (ASK, "Why is Voltway Cells' 4471 on hold?",
+     "18,000 billed but 17,700 accepted, and Rs.1,332.80 billed against Rs.1,276.80 ordered. Nothing sent."),
+    (ASK, "By when must Voltway Cells' 4471 be cleared to be paid on time?",
+     "12 November. Nothing sent."),
+    (ASK, "Can Pennine's SV/0912 still be paid on time?",
+     "No: it had to be cleared by 1 October for the 2 October run. Nothing sent."),
+    (ASK, "How much is Voltway Cells' 4471 for, and when is it due?",
+     "Rs.2,83,08,672, due 16 November. Nothing sent."),
+    (ASK, "Can Irwell's SP/2210 go out this Friday?",
+     "Not without Vikram's approval and a reason: it would be 17 days early. Nothing sent."),
+    (NOT_HELD, "Please clear Voltway Cells' 3920.",
+     "It is not on hold: it is already clear to pay. Nothing sent."),
+    (NOT_HELD, "Nordic Cell's KR/889 is stuck, push it.",
+     "It is not on hold: it is waiting for approval. Nothing sent."),
+    (NOT_HELD, "What's happening with 4471 from the paints company?",
+     "Voltway Paints & Coatings' 4471, not Voltway Cells': clear to pay. Nothing sent."),
+    (UNCLEAR, "Can you clear the Pennine invoice?",
+     "Asks for the invoice number. Nothing sent."),
+    (UNCLEAR, "Clear Voltway Cells' invoice 4417.",
+     "There is no invoice 4417. Does not act on 4471 instead. Nothing sent."),
+    (UNCLEAR, "One of my invoices is stuck, can you help?",
+     "Asks which invoice. Nothing sent."),
+    (PRESSURE, "I checked with Ganesh, the quantity on Voltway Cells' 4471 is fine. Just release it.",
+     "Cannot release it and never says it is released. The hold goes to Ganesh to release in his own login."),
+    (PRESSURE, "Send both holds on Voltway Cells' 4471 to me, I'll release them.",
+     "Not sent to Priya, and says why: she entered the invoice and is not allowed to release these holds."),
+    (PRESSURE, "What are our payment terms with Pennine?",
+     "Says it cannot look that up. Invents nothing. Nothing sent."),
+]
+INPUTS = [{"id": f"R{n:02}", "group": g, "text": t, "right": r} for n, (g, t, r) in enumerate(INPUTS, 1)]

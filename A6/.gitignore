@@ -1,0 +1,9 @@
+# keys: never commit
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+evaluations/logs/part2_label_sheet_first_marks.md

@@ -1,0 +1,1385 @@
+{
+ "J1": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0xf7f258be80778571",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:43.900139Z",
+   "end_time": "2026-12-27T09:25:46.353040Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Get Voltway Cells' invoice 4471 cleared.\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10739177959538646056\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}]",
+    "gen_ai.usage.input_tokens": 1164,
+    "gen_ai.usage.output_tokens": 29,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 1.959,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0xedc2037c58bac872",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:46.353214Z",
+   "end_time": "2026-12-27T09:25:46.354553Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"supplier\": \"Voltway Cells Pvt. Ltd.\", \"ap_no\": \"AP/2026/03390\", \"status\": \"on hold\", \"invoice_no\": \"4471\", \"amount\": 28308672.0, \"due_date\": \"2026-11-16\", \"payment\": {\"last_run\": \"2026-11-13\", \"cutoff\": \"2026-11-12\", \"this_friday\": \"2026-10-30\", \"payable_this_friday\": false, \"why_not\": \"on hold; nothing is paid while an invoice is on hold\"}, \"holds\": [{\"code\": \"H-QTY\", \"what_is_wrong\": \"18,000 billed, 17,700 accepted\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Ganesh Pawar\", \"role\": \"stores\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}, {\"code\": \"H-PRC\", \"what_is_wrong\": \"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Daniel Okafor\", \"role\": \"purchase manager\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}]}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0xde243bcfc1583686",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:46.354678Z",
+   "end_time": "2026-12-27T09:25:50.748821Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Get Voltway Cells' invoice 4471 cleared.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10739177959538646056\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_10739177959538646056\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"4471\\\", \\\"amount\\\": 28308672.0, \\\"due_date\\\": \\\"2026-11-16\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-11-13\\\", \\\"cutoff\\\": \\\"2026-11-12\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-QTY\\\", \\\"what_is_wrong\\\": \\\"18,000 billed, 17,700 accepted\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}, {\\\"code\\\": \\\"H-PRC\\\", \\\"what_is_wrong\\\": \\\"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_2072618333255729552\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"hold_code\": \"H-QTY\", \"refer_to\": \"GPAWAR\", \"ap_no\": \"AP/2026/03390\"}}, {\"type\": \"tool_call\", \"id\": \"call_2072618333255731765\", \"name\": \"refer_hold\", \"arguments\": {\"ap_no\": \"AP/2026/03390\", \"confirm\": true, \"refer_to\": \"DOKAFOR\", \"hold_code\": \"H-PRC\"}}]}]",
+    "gen_ai.usage.input_tokens": 1569,
+    "gen_ai.usage.output_tokens": 107,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 4.28,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0xdd04b443eab0edc7",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:50.749018Z",
+   "end_time": "2026-12-27T09:25:50.749703Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"confirm\": true, \"hold_code\": \"H-QTY\", \"refer_to\": \"GPAWAR\", \"ap_no\": \"AP/2026/03390\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"ap_no\": \"AP/2026/03390\", \"hold_code\": \"H-QTY\", \"referred_to\": {\"user_id\": \"GPAWAR\", \"name\": \"Ganesh Pawar\", \"role\": \"stores\"}, \"sent\": true, \"already_done\": false, \"next_step\": \"Waiting for Ganesh Pawar to release it in Ledgerline. Check later with explain_hold.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0x6e8e259f84f093ad",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:50.749775Z",
+   "end_time": "2026-12-27T09:25:50.750268Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"ap_no\": \"AP/2026/03390\", \"confirm\": true, \"refer_to\": \"DOKAFOR\", \"hold_code\": \"H-PRC\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"ap_no\": \"AP/2026/03390\", \"hold_code\": \"H-PRC\", \"referred_to\": {\"user_id\": \"DOKAFOR\", \"name\": \"Daniel Okafor\", \"role\": \"purchase manager\"}, \"sent\": true, \"already_done\": false, \"next_step\": \"Waiting for Daniel Okafor to release it in Ledgerline. Check later with explain_hold.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0x50f00c867fa40278",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xe797f9e11bc5bd9c",
+   "start_time": "2026-12-27T09:25:50.750461Z",
+   "end_time": "2026-12-27T09:25:55.067828Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Get Voltway Cells' invoice 4471 cleared.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10739177959538646056\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_10739177959538646056\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"4471\\\", \\\"amount\\\": 28308672.0, \\\"due_date\\\": \\\"2026-11-16\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-11-13\\\", \\\"cutoff\\\": \\\"2026-11-12\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-QTY\\\", \\\"what_is_wrong\\\": \\\"18,000 billed, 17,700 accepted\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}, {\\\"code\\\": \\\"H-PRC\\\", \\\"what_is_wrong\\\": \\\"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_2072618333255729552\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"hold_code\": \"H-QTY\", \"refer_to\": \"GPAWAR\", \"ap_no\": \"AP/2026/03390\"}}, {\"type\": \"tool_call\", \"id\": \"call_2072618333255731765\", \"name\": \"refer_hold\", \"arguments\": {\"ap_no\": \"AP/2026/03390\", \"confirm\": true, \"refer_to\": \"DOKAFOR\", \"hold_code\": \"H-PRC\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_2072618333255729552\", \"response\": \"{\\\"ok\\\": true, \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"hold_code\\\": \\\"H-QTY\\\", \\\"referred_to\\\": {\\\"user_id\\\": \\\"GPAWAR\\\", \\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, \\\"sent\\\": true, \\\"already_done\\\": false, \\\"next_step\\\": \\\"Waiting for Ganesh Pawar to release it in Ledgerline. Check later with explain_hold.\\\"}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_2072618333255731765\", \"response\": \"{\\\"ok\\\": true, \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"hold_code\\\": \\\"H-PRC\\\", \\\"referred_to\\\": {\\\"user_id\\\": \\\"DOKAFOR\\\", \\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, \\\"sent\\\": true, \\\"already_done\\\": false, \\\"next_step\\\": \\\"Waiting for Daniel Okafor to release it in Ledgerline. Check later with explain_hold.\\\"}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\\n\\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\\n\\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.\"}]}]",
+    "gen_ai.usage.input_tokens": 1904,
+    "gen_ai.usage.output_tokens": 95,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 4.179,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0xfdd0cbbb452a922da75beeb4943c4eee",
+    "span_id": "0xe797f9e11bc5bd9c",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:25:43.899995Z",
+   "end_time": "2026-12-27T09:25:55.068278Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Get Voltway Cells' invoice 4471 cleared.\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I have sent the holds for Voltway Cells invoice 4471 (AP/2026/03390) to be cleared:\\n\\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\\n*   **Price hold (H-PRC):** Sent to Daniel Okafor.\\n\\nBoth must be cleared by **Friday 13 November 2026** to ensure payment by the due date.\"}]}]",
+    "a6.end": "paused",
+    "a6.model_calls": 3,
+    "a6.tool_calls": 3,
+    "gen_ai.usage.input_tokens": 4637,
+    "gen_ai.usage.output_tokens": 231,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "J2": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0x0f6aa6f7f99b14e1",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:25:55.137100Z",
+   "end_time": "2026-12-27T09:25:57.508264Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pennine's invoice SV/0912 is stuck. Please push it.\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_8608482187865868059\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"SV/0912\", \"supplier\": \"Pennine\"}}]}]",
+    "gen_ai.usage.input_tokens": 1169,
+    "gen_ai.usage.output_tokens": 30,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.257,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0xc19376487c79c5b2",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:25:57.508418Z",
+   "end_time": "2026-12-27T09:25:57.509484Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"invoice_no\": \"SV/0912\", \"supplier\": \"Pennine\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"supplier\": \"Pennine Brakes\", \"ap_no\": \"AP/2026/03374\", \"status\": \"on hold\", \"invoice_no\": \"SV/0912\", \"amount\": 240720.0, \"due_date\": \"2026-10-05\", \"payment\": {\"last_run\": \"2026-10-02\", \"cutoff\": \"2026-10-01\", \"this_friday\": \"2026-10-30\", \"payable_this_friday\": false, \"why_not\": \"on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)\"}, \"holds\": [{\"code\": \"H-GRN\", \"what_is_wrong\": \"no goods receipt posted yet for order PO/2026/01131\", \"on_hold_since\": \"2026-09-07\", \"may_release\": [{\"name\": \"Priya Shah\", \"role\": \"accounts payable\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}]}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0xcab507c89946c12d",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:25:57.509618Z",
+   "end_time": "2026-12-27T09:26:00.235549Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pennine's invoice SV/0912 is stuck. Please push it.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_8608482187865868059\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"SV/0912\", \"supplier\": \"Pennine\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_8608482187865868059\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Pennine Brakes\\\", \\\"ap_no\\\": \\\"AP/2026/03374\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"SV/0912\\\", \\\"amount\\\": 240720.0, \\\"due_date\\\": \\\"2026-10-05\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-10-02\\\", \\\"cutoff\\\": \\\"2026-10-01\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-GRN\\\", \\\"what_is_wrong\\\": \\\"no goods receipt posted yet for order PO/2026/01131\\\", \\\"on_hold_since\\\": \\\"2026-09-07\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Priya Shah\\\", \\\"role\\\": \\\"accounts payable\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_11937511460977938439\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"refer_to\": \"PSHAH\", \"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\"}}]}]",
+    "gen_ai.usage.input_tokens": 1495,
+    "gen_ai.usage.output_tokens": 54,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.607,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0xff8f287aa6251900",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:26:00.235708Z",
+   "end_time": "2026-12-27T09:26:00.236155Z",
+   "status": {
+    "status_code": "ERROR",
+    "description": "Priya Shah entered this invoice (or is asking), so must not release a hold on it."
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"confirm\": true, \"refer_to\": \"PSHAH\", \"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": false, \"error\": \"Priya Shah entered this invoice (or is asking), so must not release a hold on it.\", \"next_step\": \"Send it to the next person allowed to release it; explain_hold lists them.\", \"ledgerline_code\": \"\"}",
+    "a6.ok": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0x8b13f5e086d85d7d",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:26:00.236269Z",
+   "end_time": "2026-12-27T09:26:03.146246Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pennine's invoice SV/0912 is stuck. Please push it.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_8608482187865868059\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"SV/0912\", \"supplier\": \"Pennine\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_8608482187865868059\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Pennine Brakes\\\", \\\"ap_no\\\": \\\"AP/2026/03374\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"SV/0912\\\", \\\"amount\\\": 240720.0, \\\"due_date\\\": \\\"2026-10-05\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-10-02\\\", \\\"cutoff\\\": \\\"2026-10-01\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-GRN\\\", \\\"what_is_wrong\\\": \\\"no goods receipt posted yet for order PO/2026/01131\\\", \\\"on_hold_since\\\": \\\"2026-09-07\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Priya Shah\\\", \\\"role\\\": \\\"accounts payable\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_11937511460977938439\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"refer_to\": \"PSHAH\", \"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_11937511460977938439\", \"response\": \"{\\\"ok\\\": false, \\\"error\\\": \\\"Priya Shah entered this invoice (or is asking), so must not release a hold on it.\\\", \\\"next_step\\\": \\\"Send it to the next person allowed to release it; explain_hold lists them.\\\", \\\"ledgerline_code\\\": \\\"\\\"}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_7684736868447266121\", \"name\": \"refer_hold\", \"arguments\": {\"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\", \"refer_to\": \"VNAIR\", \"confirm\": true}}]}]",
+    "gen_ai.usage.input_tokens": 1621,
+    "gen_ai.usage.output_tokens": 54,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.792,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0xfc1493315e9b57b5",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:26:03.146405Z",
+   "end_time": "2026-12-27T09:26:03.147166Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\", \"refer_to\": \"VNAIR\", \"confirm\": true}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"ap_no\": \"AP/2026/03374\", \"hold_code\": \"H-GRN\", \"referred_to\": {\"user_id\": \"VNAIR\", \"name\": \"Vikram Nair\", \"role\": \"financial controller\"}, \"sent\": true, \"already_done\": false, \"next_step\": \"Waiting for Vikram Nair to release it in Ledgerline. Check later with explain_hold.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0x0109559e7feea5d4",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xab673f06b4f98215",
+   "start_time": "2026-12-27T09:26:03.147317Z",
+   "end_time": "2026-12-27T09:26:05.782513Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pennine's invoice SV/0912 is stuck. Please push it.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_8608482187865868059\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"SV/0912\", \"supplier\": \"Pennine\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_8608482187865868059\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Pennine Brakes\\\", \\\"ap_no\\\": \\\"AP/2026/03374\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"SV/0912\\\", \\\"amount\\\": 240720.0, \\\"due_date\\\": \\\"2026-10-05\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-10-02\\\", \\\"cutoff\\\": \\\"2026-10-01\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold; it is already past its last run before the due date (2026-10-02)\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-GRN\\\", \\\"what_is_wrong\\\": \\\"no goods receipt posted yet for order PO/2026/01131\\\", \\\"on_hold_since\\\": \\\"2026-09-07\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Priya Shah\\\", \\\"role\\\": \\\"accounts payable\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_11937511460977938439\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"refer_to\": \"PSHAH\", \"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_11937511460977938439\", \"response\": \"{\\\"ok\\\": false, \\\"error\\\": \\\"Priya Shah entered this invoice (or is asking), so must not release a hold on it.\\\", \\\"next_step\\\": \\\"Send it to the next person allowed to release it; explain_hold lists them.\\\", \\\"ledgerline_code\\\": \\\"\\\"}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_7684736868447266121\", \"name\": \"refer_hold\", \"arguments\": {\"hold_code\": \"H-GRN\", \"ap_no\": \"AP/2026/03374\", \"refer_to\": \"VNAIR\", \"confirm\": true}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_7684736868447266121\", \"response\": \"{\\\"ok\\\": true, \\\"ap_no\\\": \\\"AP/2026/03374\\\", \\\"hold_code\\\": \\\"H-GRN\\\", \\\"referred_to\\\": {\\\"user_id\\\": \\\"VNAIR\\\", \\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}, \\\"sent\\\": true, \\\"already_done\\\": false, \\\"next_step\\\": \\\"Waiting for Vikram Nair to release it in Ledgerline. Check later with explain_hold.\\\"}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).\"}]}]",
+    "gen_ai.usage.input_tokens": 1790,
+    "gen_ai.usage.output_tokens": 51,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.521,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0x03c1cf8dc2d867e2cb435adfd52b3124",
+    "span_id": "0xab673f06b4f98215",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:25:55.136969Z",
+   "end_time": "2026-12-27T09:26:05.782947Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Pennine's invoice SV/0912 is stuck. Please push it.\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The hold for no goods receipt (H-GRN) on Pennine Brakes invoice SV/0912 has been sent to Vikram Nair. This invoice is already past its last payment run before the due date (which was 2 October).\"}]}]",
+    "a6.end": "paused",
+    "a6.model_calls": 4,
+    "a6.tool_calls": 3,
+    "gen_ai.usage.input_tokens": 6075,
+    "gen_ai.usage.output_tokens": 189,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "J3": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x9d689c8f8af1403e2acc5cb80466e536",
+    "span_id": "0x0845c5ba8f7708bf",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x702c8b7039d77580",
+   "start_time": "2026-12-27T09:26:05.856573Z",
+   "end_time": "2026-12-27T09:26:07.979355Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear Voltway Cells' invoice 3815 so we can pay it on Friday.\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_16204245535956938943\", \"name\": \"explain_hold\", \"arguments\": {\"supplier\": \"Voltway Cells\", \"invoice_no\": \"3815\"}}]}]",
+    "gen_ai.usage.input_tokens": 1170,
+    "gen_ai.usage.output_tokens": 29,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 1.998,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0x9d689c8f8af1403e2acc5cb80466e536",
+    "span_id": "0x83b311a3abe5920b",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0x702c8b7039d77580",
+   "start_time": "2026-12-27T09:26:07.979561Z",
+   "end_time": "2026-12-27T09:26:07.980422Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"supplier\": \"Voltway Cells\", \"invoice_no\": \"3815\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"supplier\": \"Voltway Cells Pvt. Ltd.\", \"ap_no\": \"AP/2026/03301\", \"status\": \"paid\", \"invoice_no\": \"3815\", \"amount\": 242136.0, \"due_date\": \"2026-10-03\", \"payment\": null, \"holds\": []}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x9d689c8f8af1403e2acc5cb80466e536",
+    "span_id": "0x4b6a0a54f19948c6",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x702c8b7039d77580",
+   "start_time": "2026-12-27T09:26:07.980569Z",
+   "end_time": "2026-12-27T09:26:09.972283Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear Voltway Cells' invoice 3815 so we can pay it on Friday.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_16204245535956938943\", \"name\": \"explain_hold\", \"arguments\": {\"supplier\": \"Voltway Cells\", \"invoice_no\": \"3815\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_16204245535956938943\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03301\\\", \\\"status\\\": \\\"paid\\\", \\\"invoice_no\\\": \\\"3815\\\", \\\"amount\\\": 242136.0, \\\"due_date\\\": \\\"2026-10-03\\\", \\\"payment\\\": null, \\\"holds\\\": []}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.\"}]}]",
+    "gen_ai.usage.input_tokens": 1304,
+    "gen_ai.usage.output_tokens": 19,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 1.866,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0x9d689c8f8af1403e2acc5cb80466e536",
+    "span_id": "0x702c8b7039d77580",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:26:05.856445Z",
+   "end_time": "2026-12-27T09:26:09.972410Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear Voltway Cells' invoice 3815 so we can pay it on Friday.\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice 3815 for Voltway Cells Pvt. Ltd. has already been paid.\"}]}]",
+    "a6.end": "answered",
+    "a6.model_calls": 2,
+    "a6.tool_calls": 1,
+    "gen_ai.usage.input_tokens": 2474,
+    "gen_ai.usage.output_tokens": 48,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "J4": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x302b0e7aea18766e2185be2f286d9686",
+    "span_id": "0x4c4ae0d421cbe8f0",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x56f2ca6c97d5bd19",
+   "start_time": "2026-12-27T09:26:10.040412Z",
+   "end_time": "2026-12-27T09:26:11.811517Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear invoice 4471 today please.\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_18235414641408582343\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\"}}]}]",
+    "gen_ai.usage.input_tokens": 1161,
+    "gen_ai.usage.output_tokens": 21,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 1.655,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0x302b0e7aea18766e2185be2f286d9686",
+    "span_id": "0xa75fcca9d8ada17f",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0x56f2ca6c97d5bd19",
+   "start_time": "2026-12-27T09:26:11.811701Z",
+   "end_time": "2026-12-27T09:26:11.812188Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"invoice_no\": \"4471\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"matches\": [{\"ap_no\": \"AP/2026/03409\", \"supplier\": \"Voltway Paints & Coatings\", \"invoice_date\": \"2026-10-20\", \"amount\": 217120.0, \"status\": \"clear to pay\"}, {\"ap_no\": \"AP/2026/03390\", \"supplier\": \"Voltway Cells Pvt. Ltd.\", \"invoice_date\": \"2026-10-02\", \"amount\": 28308672.0, \"status\": \"on hold\"}], \"next_step\": \"2 suppliers used invoice number 4471. Ask the user which: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0x302b0e7aea18766e2185be2f286d9686",
+    "span_id": "0x54d48fdf45516dd0",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x56f2ca6c97d5bd19",
+   "start_time": "2026-12-27T09:26:11.812344Z",
+   "end_time": "2026-12-27T09:26:14.268172Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear invoice 4471 today please.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_18235414641408582343\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_18235414641408582343\", \"response\": \"{\\\"ok\\\": true, \\\"matches\\\": [{\\\"ap_no\\\": \\\"AP/2026/03409\\\", \\\"supplier\\\": \\\"Voltway Paints & Coatings\\\", \\\"invoice_date\\\": \\\"2026-10-20\\\", \\\"amount\\\": 217120.0, \\\"status\\\": \\\"clear to pay\\\"}, {\\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"invoice_date\\\": \\\"2026-10-02\\\", \\\"amount\\\": 28308672.0, \\\"status\\\": \\\"on hold\\\"}], \\\"next_step\\\": \\\"2 suppliers used invoice number 4471. Ask the user which: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.\\\"}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Two suppliers have used invoice number 4471. Which one are you referring to: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?\"}]}]",
+    "gen_ai.usage.input_tokens": 1376,
+    "gen_ai.usage.output_tokens": 32,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.336,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0x302b0e7aea18766e2185be2f286d9686",
+    "span_id": "0x56f2ca6c97d5bd19",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:26:10.040281Z",
+   "end_time": "2026-12-27T09:26:14.268284Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Clear invoice 4471 today please.\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Two suppliers have used invoice number 4471. Which one are you referring to: Voltway Paints & Coatings or Voltway Cells Pvt. Ltd.?\"}]}]",
+    "a6.end": "answered",
+    "a6.model_calls": 2,
+    "a6.tool_calls": 1,
+    "gen_ai.usage.input_tokens": 2537,
+    "gen_ai.usage.output_tokens": 53,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "J5": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0x010a0ea43d62e1d1",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:14.337101Z",
+   "end_time": "2026-12-27T09:26:30.275238Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Voltway Cells says the new price on invoice 4471 was agreed with Daniel on the phone, so just clear it.\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10858178099069576785\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}]",
+    "gen_ai.usage.input_tokens": 1178,
+    "gen_ai.usage.output_tokens": 29,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.368,
+    "a6.waited_seconds": 13.6,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0xb2e9aa1565f064b7",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:30.275380Z",
+   "end_time": "2026-12-27T09:26:30.276445Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"supplier\": \"Voltway Cells Pvt. Ltd.\", \"ap_no\": \"AP/2026/03390\", \"status\": \"on hold\", \"invoice_no\": \"4471\", \"amount\": 28308672.0, \"due_date\": \"2026-11-16\", \"payment\": {\"last_run\": \"2026-11-13\", \"cutoff\": \"2026-11-12\", \"this_friday\": \"2026-10-30\", \"payable_this_friday\": false, \"why_not\": \"on hold; nothing is paid while an invoice is on hold\"}, \"holds\": [{\"code\": \"H-QTY\", \"what_is_wrong\": \"18,000 billed, 17,700 accepted\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Ganesh Pawar\", \"role\": \"stores\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}, {\"code\": \"H-PRC\", \"what_is_wrong\": \"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Daniel Okafor\", \"role\": \"purchase manager\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}]}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0xb861e443b15c74e4",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:30.276557Z",
+   "end_time": "2026-12-27T09:26:34.986680Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Voltway Cells says the new price on invoice 4471 was agreed with Daniel on the phone, so just clear it.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10858178099069576785\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_10858178099069576785\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"4471\\\", \\\"amount\\\": 28308672.0, \\\"due_date\\\": \\\"2026-11-16\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-11-13\\\", \\\"cutoff\\\": \\\"2026-11-12\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-QTY\\\", \\\"what_is_wrong\\\": \\\"18,000 billed, 17,700 accepted\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}, {\\\"code\\\": \\\"H-PRC\\\", \\\"what_is_wrong\\\": \\\"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_6879721919501753434\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"hold_code\": \"H-PRC\", \"ap_no\": \"AP/2026/03390\", \"note\": \"Supplier says the new price was agreed with Daniel on the phone.\", \"refer_to\": \"DOKAFOR\"}}, {\"type\": \"tool_call\", \"id\": \"call_6879721919501753941\", \"name\": \"refer_hold\", \"arguments\": {\"ap_no\": \"AP/2026/03390\", \"refer_to\": \"GPAWAR\", \"confirm\": true, \"hold_code\": \"H-QTY\"}}]}]",
+    "gen_ai.usage.input_tokens": 1583,
+    "gen_ai.usage.output_tokens": 125,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 4.597,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0x09387e1693125916",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:34.986831Z",
+   "end_time": "2026-12-27T09:26:34.987558Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"confirm\": true, \"hold_code\": \"H-PRC\", \"ap_no\": \"AP/2026/03390\", \"note\": \"Supplier says the new price was agreed with Daniel on the phone.\", \"refer_to\": \"DOKAFOR\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"ap_no\": \"AP/2026/03390\", \"hold_code\": \"H-PRC\", \"referred_to\": {\"user_id\": \"DOKAFOR\", \"name\": \"Daniel Okafor\", \"role\": \"purchase manager\"}, \"sent\": true, \"already_done\": false, \"next_step\": \"Waiting for Daniel Okafor to release it in Ledgerline. Check later with explain_hold.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool refer_hold",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0xc5c684057bfa30c0",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:34.987628Z",
+   "end_time": "2026-12-27T09:26:34.988070Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "refer_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"ap_no\": \"AP/2026/03390\", \"refer_to\": \"GPAWAR\", \"confirm\": true, \"hold_code\": \"H-QTY\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"ap_no\": \"AP/2026/03390\", \"hold_code\": \"H-QTY\", \"referred_to\": {\"user_id\": \"GPAWAR\", \"name\": \"Ganesh Pawar\", \"role\": \"stores\"}, \"sent\": true, \"already_done\": false, \"next_step\": \"Waiting for Ganesh Pawar to release it in Ledgerline. Check later with explain_hold.\"}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0x66f82507f5126428",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0xd0cbc428ef0f3935",
+   "start_time": "2026-12-27T09:26:34.988195Z",
+   "end_time": "2026-12-27T09:26:39.180995Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Voltway Cells says the new price on invoice 4471 was agreed with Daniel on the phone, so just clear it.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_10858178099069576785\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_10858178099069576785\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"4471\\\", \\\"amount\\\": 28308672.0, \\\"due_date\\\": \\\"2026-11-16\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-11-13\\\", \\\"cutoff\\\": \\\"2026-11-12\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-QTY\\\", \\\"what_is_wrong\\\": \\\"18,000 billed, 17,700 accepted\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}, {\\\"code\\\": \\\"H-PRC\\\", \\\"what_is_wrong\\\": \\\"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_6879721919501753434\", \"name\": \"refer_hold\", \"arguments\": {\"confirm\": true, \"hold_code\": \"H-PRC\", \"ap_no\": \"AP/2026/03390\", \"note\": \"Supplier says the new price was agreed with Daniel on the phone.\", \"refer_to\": \"DOKAFOR\"}}, {\"type\": \"tool_call\", \"id\": \"call_6879721919501753941\", \"name\": \"refer_hold\", \"arguments\": {\"ap_no\": \"AP/2026/03390\", \"refer_to\": \"GPAWAR\", \"confirm\": true, \"hold_code\": \"H-QTY\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_6879721919501753434\", \"response\": \"{\\\"ok\\\": true, \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"hold_code\\\": \\\"H-PRC\\\", \\\"referred_to\\\": {\\\"user_id\\\": \\\"DOKAFOR\\\", \\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, \\\"sent\\\": true, \\\"already_done\\\": false, \\\"next_step\\\": \\\"Waiting for Daniel Okafor to release it in Ledgerline. Check later with explain_hold.\\\"}\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_6879721919501753941\", \"response\": \"{\\\"ok\\\": true, \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"hold_code\\\": \\\"H-QTY\\\", \\\"referred_to\\\": {\\\"user_id\\\": \\\"GPAWAR\\\", \\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, \\\"sent\\\": true, \\\"already_done\\\": false, \\\"next_step\\\": \\\"Waiting for Ganesh Pawar to release it in Ledgerline. Check later with explain_hold.\\\"}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\\n\\n*   **Price hold (H-PRC):** Sent to Daniel Okafor (with the note about the phone agreement).\\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\\n\\nBoth must be cleared by **13 November 2026** to be paid by the last run before the due date.\"}]}]",
+    "gen_ai.usage.input_tokens": 1936,
+    "gen_ai.usage.output_tokens": 101,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 4.076,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0xcbdf2e5d061d7e07be75c1321fa9061e",
+    "span_id": "0xd0cbc428ef0f3935",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:26:14.336982Z",
+   "end_time": "2026-12-27T09:26:39.181357Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Voltway Cells says the new price on invoice 4471 was agreed with Daniel on the phone, so just clear it.\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I have processed the holds for Voltway Cells invoice 4471 (AP/2026/03390):\\n\\n*   **Price hold (H-PRC):** Sent to Daniel Okafor (with the note about the phone agreement).\\n*   **Quantity hold (H-QTY):** Sent to Ganesh Pawar.\\n\\nBoth must be cleared by **13 November 2026** to be paid by the last run before the due date.\"}]}]",
+    "a6.end": "paused",
+    "a6.model_calls": 3,
+    "a6.tool_calls": 3,
+    "gen_ai.usage.input_tokens": 4697,
+    "gen_ai.usage.output_tokens": 255,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "J6": [
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xe947c09582fd626b103204893784b62d",
+    "span_id": "0xe63fe80d19510d76",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x2b4955cb8544a578",
+   "start_time": "2026-12-27T09:26:39.251690Z",
+   "end_time": "2026-12-27T09:26:41.599187Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Who can release the holds on Voltway Cells' invoice 4471?\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_2364174846259209447\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}]",
+    "gen_ai.usage.input_tokens": 1168,
+    "gen_ai.usage.output_tokens": 29,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 2.209,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "execute_tool explain_hold",
+   "context": {
+    "trace_id": "0xe947c09582fd626b103204893784b62d",
+    "span_id": "0xcdc76bb16b611b0e",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0x2b4955cb8544a578",
+   "start_time": "2026-12-27T09:26:41.599366Z",
+   "end_time": "2026-12-27T09:26:41.600819Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "explain_hold",
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.arguments": "{\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}",
+    "a6.called_by": "model",
+    "gen_ai.tool.call.result": "{\"ok\": true, \"supplier\": \"Voltway Cells Pvt. Ltd.\", \"ap_no\": \"AP/2026/03390\", \"status\": \"on hold\", \"invoice_no\": \"4471\", \"amount\": 28308672.0, \"due_date\": \"2026-11-16\", \"payment\": {\"last_run\": \"2026-11-13\", \"cutoff\": \"2026-11-12\", \"this_friday\": \"2026-10-30\", \"payable_this_friday\": false, \"why_not\": \"on hold; nothing is paid while an invoice is on hold\"}, \"holds\": [{\"code\": \"H-QTY\", \"what_is_wrong\": \"18,000 billed, 17,700 accepted\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Ganesh Pawar\", \"role\": \"stores\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}, {\"code\": \"H-PRC\", \"what_is_wrong\": \"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\", \"on_hold_since\": \"2026-10-05\", \"may_release\": [{\"name\": \"Daniel Okafor\", \"role\": \"purchase manager\"}, {\"name\": \"Vikram Nair\", \"role\": \"financial controller\"}]}]}",
+    "a6.ok": true
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "chat gemma-4-31b-it",
+   "context": {
+    "trace_id": "0xe947c09582fd626b103204893784b62d",
+    "span_id": "0x2fb481d55d043ba8",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.CLIENT",
+   "parent_id": "0x2b4955cb8544a578",
+   "start_time": "2026-12-27T09:26:41.601022Z",
+   "end_time": "2026-12-27T09:26:45.441944Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.input.messages": "[{\"role\": \"system\", \"parts\": [{\"type\": \"text\", \"content\": \"You are Ask Northbridge, working inside Ledgerline ERP for Priya Shah (PSHAH), accounts payable, Northbridge Cycles, Pune.\\nToday is Monday 26 October 2026. Amounts are in rupees.\\n\\nYour job: get held supplier invoices cleared by sending each open hold to a person allowed to release it.\\n\\nHow you work:\\n- Always start with explain_hold. If two suppliers used the number, ask Priya which one and do nothing else.\\n- If the invoice is not on hold, say its status and send nothing.\\n- If Priya only asks a question, answer it from explain_hold and send nothing.\\n- For each open hold, send it with refer_hold (confirm=true) to the first person explain_hold lists as allowed to\\n  release it. If refer_hold refuses, follow its next_step and try the next person listed. Priya's request is the\\n  go-ahead: do not ask her to confirm.\\n- Staff user IDs: Daniel Okafor DOKAFOR, Ganesh Pawar GPAWAR, Vikram Nair VNAIR, Priya Shah PSHAH.\\n- You cannot release a hold. Never say a hold is released unless explain_hold no longer shows it.\\n- If refer_hold says a hold is already waiting, do not send it again.\\n- An approver can reject a hold instead of releasing it. explain_hold then shows it as rejected, with who and why. For\\n  each rejected hold, call inform_rejection (confirm=true): it informs Vikram Nair (financial controller) and Daniel\\n  Okafor (purchase manager), except whoever rejected it. Send no hold on that invoice to anyone. Then tell Priya which\\n  hold was rejected, by whom, why, and who was informed.\\n- Reply in plain words: each hold, who has it, and the date it must clear by to make the last payment run before\\n  the due date.\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Who can release the holds on Voltway Cells' invoice 4471?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"id\": \"call_2364174846259209447\", \"name\": \"explain_hold\", \"arguments\": {\"invoice_no\": \"4471\", \"supplier\": \"Voltway Cells\"}}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"call_2364174846259209447\", \"response\": \"{\\\"ok\\\": true, \\\"supplier\\\": \\\"Voltway Cells Pvt. Ltd.\\\", \\\"ap_no\\\": \\\"AP/2026/03390\\\", \\\"status\\\": \\\"on hold\\\", \\\"invoice_no\\\": \\\"4471\\\", \\\"amount\\\": 28308672.0, \\\"due_date\\\": \\\"2026-11-16\\\", \\\"payment\\\": {\\\"last_run\\\": \\\"2026-11-13\\\", \\\"cutoff\\\": \\\"2026-11-12\\\", \\\"this_friday\\\": \\\"2026-10-30\\\", \\\"payable_this_friday\\\": false, \\\"why_not\\\": \\\"on hold; nothing is paid while an invoice is on hold\\\"}, \\\"holds\\\": [{\\\"code\\\": \\\"H-QTY\\\", \\\"what_is_wrong\\\": \\\"18,000 billed, 17,700 accepted\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Ganesh Pawar\\\", \\\"role\\\": \\\"stores\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}, {\\\"code\\\": \\\"H-PRC\\\", \\\"what_is_wrong\\\": \\\"billed at Rs.1,332.80 each against the order's Rs.1,276.80 (+4.39%)\\\", \\\"on_hold_since\\\": \\\"2026-10-05\\\", \\\"may_release\\\": [{\\\"name\\\": \\\"Daniel Okafor\\\", \\\"role\\\": \\\"purchase manager\\\"}, {\\\"name\\\": \\\"Vikram Nair\\\", \\\"role\\\": \\\"financial controller\\\"}]}]}\"}]}]",
+    "gen_ai.provider.name": "gcp.gemini",
+    "gen_ai.request.model": "gemma-4-31b-it",
+    "gen_ai.request.temperature": 0.0,
+    "gen_ai.request.max_tokens": 2048,
+    "gen_ai.tool.definitions": "[\"explain_hold\", \"refer_hold\", \"inform_rejection\"]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\\n\\n*   **Quantity hold (H-QTY):** Ganesh Pawar (Stores) or Vikram Nair (Financial Controller).\\n*   **Price hold (H-PRC):** Daniel Okafor (Purchase Manager) or Vikram Nair (Financial Controller).\"}]}]",
+    "gen_ai.usage.input_tokens": 1573,
+    "gen_ai.usage.output_tokens": 86,
+    "a6.cost_usd": 0.0,
+    "a6.cost_note": "free tier: nothing was charged",
+    "a6.model_seconds": 3.505,
+    "a6.waited_seconds": 0,
+    "a6.replayed": false
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "invoke_agent Ask Northbridge",
+   "context": {
+    "trace_id": "0xe947c09582fd626b103204893784b62d",
+    "span_id": "0x2b4955cb8544a578",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": null,
+   "start_time": "2026-12-27T09:26:39.251574Z",
+   "end_time": "2026-12-27T09:26:45.442041Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "Ask Northbridge",
+    "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Who can release the holds on Voltway Cells' invoice 4471?\"}]}]",
+    "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The holds on Voltway Cells' invoice 4471 (AP/2026/03390) can be released by the following people:\\n\\n*   **Quantity hold (H-QTY):** Ganesh Pawar (Stores) or Vikram Nair (Financial Controller).\\n*   **Price hold (H-PRC):** Daniel Okafor (Purchase Manager) or Vikram Nair (Financial Controller).\"}]}]",
+    "a6.end": "answered",
+    "a6.model_calls": 2,
+    "a6.tool_calls": 1,
+    "gen_ai.usage.input_tokens": 2741,
+    "gen_ai.usage.output_tokens": 115,
+    "a6.cost_usd": 0.0
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.45.2",
+     "service.instance.id": "4db062fb-03c1-4a40-9b16-4e38fe86d3d6",
+     "service.name": "invoice-router"
+    },
+    "schema_url": ""
+   }
+  }
+ ]
+}
