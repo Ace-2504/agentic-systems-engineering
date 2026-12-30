@@ -1,0 +1,11 @@
+# keys: never commit
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# my notes, not part of the hand-in
+label_sheet.md
