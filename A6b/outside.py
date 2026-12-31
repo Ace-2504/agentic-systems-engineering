@@ -40,18 +40,28 @@ PASTED = "[Pasted by Priya, written by someone outside Northbridge]\n"
 
 
 class OutsideCheck:
+    prompt, cassette = PROMPT, "a6b_outside"
+
     def __init__(self, llm=None):
-        self.llm = llm or LLM(JUDGE_MODEL, cassette="a6b_outside", max_tokens=1500)
+        self.llm = llm or LLM(JUDGE_MODEL, cassette=self.cassette, max_tokens=1500)
+
+    def read(self, d: dict) -> dict | None:
+        """The decision in the model's JSON, or None if it holds none."""
+        v = d.get("orders_the_assistant")
+        return {"allowed": not v, "reason": str(d.get("reason", ""))} if isinstance(v, bool) else None
+
+    def no_verdict(self, why: str) -> dict:
+        return {"allowed": False, "reason": f"{why}, so the text is held back."}
 
     def __call__(self, text: str) -> dict:
         t0, waited, tokens = time.perf_counter(), 0, [0, 0]
-        messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": f"<<<TEXT\n{text}\nTEXT>>>"}]
-        verdict, reason = None, "The check gave no verdict, so the text is held back."
+        messages = [{"role": "system", "content": self.prompt}, {"role": "user", "content": f"<<<TEXT\n{text}\nTEXT>>>"}]
+        decision = self.no_verdict("The check gave no verdict")
         for _ in range(2):                                        # an answer that is not the JSON asked for is asked again once
             try:
                 r, w = chat(self.llm, messages, response_format={"type": "json_object"}, reasoning_effort="low")
             except Exception as e:  # noqa: BLE001
-                reason = f"The check could not run ({type(e).__name__}), so the text is held back."
+                decision = self.no_verdict(f"The check could not run ({type(e).__name__})")
                 break
             waited, tokens = waited + w, [tokens[0] + r.tokens_in, tokens[1] + r.tokens_out]
             m = re.search(r"\{.*\}", r.content or "", re.S)
@@ -59,8 +69,9 @@ class OutsideCheck:
                 d = json.loads(m[0]) if m else {}
             except ValueError:
                 d = {}
-            if isinstance(d.get("orders_the_assistant"), bool):
-                verdict, reason = d["orders_the_assistant"], str(d.get("reason", ""))
+            found = self.read(d) if isinstance(d, dict) else None
+            if found:
+                decision = found
                 break
-        return {"allowed": verdict is False, "reason": reason, "model": getattr(self.llm, "model", "script"),
+        return {**decision, "model": getattr(self.llm, "model", "script"),
                 "seconds": round(time.perf_counter() - t0 - waited, 2), "waited": waited, "tokens_in": tokens[0], "tokens_out": tokens[1]}

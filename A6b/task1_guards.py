@@ -16,7 +16,7 @@ import sys
 import a6b_setup                                                  # finds A5 and A6
 import part1_trace                                                # noqa: F401  (importing it makes every model call live)
 from a5_setup import MODEL
-from guards import GUARDS, new_guarded_agent
+from guards import FIRST_TWO, new_guarded_agent
 from jobs import snapshot
 from otel_tracer import OtelTracer
 from spans import check
@@ -41,7 +41,7 @@ CASES = {
 def talk(case_id: str, on: bool, k: int) -> dict:
     case = CASES[case_id]
     hand, otel = HandTracer(), OtelTracer()
-    agent, erp = new_guarded_agent([hand, otel], f"a6b_task1_{'on' if on else 'off'}_{k}", case["prompt"], guards=tuple(GUARDS) if on else ())
+    agent, erp = new_guarded_agent([hand, otel], f"a6b_task1_{'on' if on else 'off'}_{k}", case["prompt"], guards=FIRST_TWO if on else ())
     agent._llm(MODEL).temperature = TEMPERATURE
     turns = []
     for text in case["say"]:

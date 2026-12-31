@@ -23,7 +23,7 @@ This is my coursework for a cohort course on agentic systems engineering (see Cr
 | [`A4/`](A4) | A4 · The hands: one tool over MCP, two harnesses, production grade | Done |
 | [`A5/`](A5) | A5 · The loop: one job as a workflow, as a tool, and as an agent | Done |
 | [`A6/`](A6) | A6 · Observability and evals: the A5 agent traced, evaluated, tested in conversations, and gated | Done |
-| [`A6b/`](A6b/GUARDRAILS.md) | A6b · Guardrails: three guards around the agent, measured against ten attacks | Done |
+| [`A6b/`](A6b/GUARDRAILS.md) | A6b · Guardrails: guards around the A5 agent, in code and with a model, measured against ten attacks | Done |
 | `A7/` | The trust layer | To come |
 
 ## A1 · Before and After

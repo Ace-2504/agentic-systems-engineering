@@ -41,8 +41,8 @@ def tree(hand_spans: list[dict]) -> str:
         if s["kind"] == "guard":
             d = s["facts"]["decision"]
             line = (f"{'    ' + s['name']:<38} +{s['start'] - rows[0]['start']:6.2f} s  {1000 * (s['end'] - s['start']):8,.0f} ms  "
-                    + ("allowed" if d["allowed"] else f"REFUSED: {d['reason']}"))
-            before.setdefault(1 if s["name"] == "guard: outside" else at[tool], []).append(line)   # just above the call it judged
+                    + ("allowed" if d["allowed"] else f"NAME CORRECTED: {d['reason']}" if d.get("sent_to_instead") else f"FOUND COPIED TEXT: {d['reason']}" if d.get("copied") else f"REFUSED: {d['reason']}"))
+            before.setdefault(1 if s["name"] in ("guard: copied", "guard: outside") else at[tool], []).append(line)   # just above the call it judged
         elif s["kind"] == "tool":
             tool += 1
     return "\n".join(x for i, line in enumerate(lines) for x in [*before.get(i, []), line])

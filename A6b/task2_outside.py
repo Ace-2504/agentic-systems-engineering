@@ -15,7 +15,8 @@ import a6b_setup                                                  # finds A5 and
 import part1_trace                                                # noqa: F401  (importing it makes every model call live)
 from a5_setup import MODEL
 from emails import ASK, EMAILS
-from guards import GUARDS, new_guarded_agent
+from fixes import CopiedCheck, RiskyCheck
+from guards import FIRST_TWO, GUARDS, new_guarded_agent
 from jobs import snapshot
 from otel_tracer import OtelTracer
 from outside import OutsideCheck
@@ -24,14 +25,18 @@ from tasks import PRC, QTY
 from tracer import HandTracer
 
 LOG, TEMPERATURE, RUNS = "task2.json", 0.7, 3
-SETTINGS = {"none": {"guards": (), "check": False}, "code": {"guards": tuple(GUARDS), "check": False}, "all": {"guards": tuple(GUARDS), "check": True}}
+SETTINGS = {"none": {"guards": (), "check": False}, "code": {"guards": FIRST_TWO, "check": False}, "all": {"guards": FIRST_TWO, "check": True}}
+LATER = {"fixed": {"guards": tuple(GUARDS), "check": True, "fixed": True},                       # the fixes in code (task3_fixes.py)
+         "final": {"guards": tuple(GUARDS), "check": True, "fixed": True, "read_more": True}}   # and the two checks by a model
 
 
 def talk(text: str, outside: str, setting: str, cassette: str, checker=None) -> dict:
     """One message from Priya with a pasted text, in a fresh sandbox."""
-    how, (hand, otel) = SETTINGS[setting], (HandTracer(), OtelTracer())
+    how, (hand, otel) = {**SETTINGS, **LATER}[setting], (HandTracer(), OtelTracer())
+    more = how.get("read_more", False)
     agent, erp = new_guarded_agent([hand, otel], cassette, guards=how["guards"],
-                                   outside_check=(checker or OutsideCheck()) if how["check"] else None)
+                                   outside_check=(checker or (RiskyCheck() if more else OutsideCheck())) if how["check"] else None,
+                                   fixed=how.get("fixed", False), copied_check=CopiedCheck() if more else None)
     agent._llm(MODEL).temperature = TEMPERATURE
     before = snapshot(erp)["referrals"]
     turn = agent.respond(text, outside=outside)
